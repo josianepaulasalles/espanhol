@@ -18,6 +18,7 @@ const padraoHist = () => ({ versao: 1, tarefas: [] });
 const PRIORIDADE = { manual: 0, auto: 1 };
 const MAX_TENTATIVAS = 2;
 const ESPERA_RETENTATIVA = 60_000;
+const ESPERA_COTA = 30 * 60_000; // cota do plano esgotada: tenta de novo a cada 30 min, sem gastar tentativa
 
 let rodando = null; // { id, controle: AbortController }
 let timer = null;
@@ -55,6 +56,7 @@ export async function priorizar(id) {
     const t = d.tarefas.find((x) => x.id === id);
     if (!t || t.estado === 'executando') return d;
     t.origem = 'manual'; t.prioridade = -1; t.estado = 'pendente'; t.proximaTentativaEm = null;
+    d.pausaCotaAte = null; // pedido explícito: tenta já, mesmo depois de cota esgotada
     return d;
   });
   agendarTick(50);
@@ -89,9 +91,21 @@ async function arquivar(t) {
   });
 }
 
+/** Encerra um claude.exe que sobrou de uma execução interrompida (só se for mesmo o claude). */
+async function encerrarOrfao(pid) {
+  if (!Number.isInteger(pid) || process.platform !== 'win32') return;
+  const { execFile } = await import('node:child_process');
+  const rodar = (cmd, args) => new Promise((r) => execFile(cmd, args, { windowsHide: true }, (e, out) => r(e ? '' : String(out))));
+  const lista = await rodar('tasklist', ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH']);
+  if (!/^"claude\.exe"/i.test(lista.trim())) return;
+  await rodar('taskkill', ['/PID', String(pid), '/T', '/F']);
+  console.log(`[fila] claude.exe órfão (pid ${pid}) encerrado`);
+}
+
 /** Ao iniciar o servidor: tarefa que estava executando volta para a fila. */
 export async function recuperar() {
   const atual = await ler(ARQ_ATUAL, padraoAtual);
+  if (atual.atual?.pid) await encerrarOrfao(atual.atual.pid);
   await atualizar(ARQ_FILA, padraoFila, async (d) => {
     for (const t of d.tarefas) {
       if (t.estado === 'executando') {
@@ -128,6 +142,7 @@ async function tick() {
     if (Date.now() - ultimaManutencao > 30_000) { ultimaManutencao = Date.now(); await manterAulasProntas(); }
     if (rodando) return;
     const d = await ler(ARQ_FILA, padraoFila);
+    if (d.pausaCotaAte && Date.parse(d.pausaCotaAte) > Date.now()) return;
     const t = escolherProxima(d.tarefas);
     if (!t) return;
     if (!claude.disponivel()) return; // sem Claude: a fila espera; o resto do app funciona
@@ -147,47 +162,66 @@ export function agendarTick(ms = 2000) {
 async function executar(id) {
   const controle = new AbortController();
   rodando = { id, controle };
-  let tarefa;
-  await atualizar(ARQ_FILA, padraoFila, (d) => {
-    tarefa = d.tarefas.find((x) => x.id === id);
-    tarefa.estado = 'executando';
-    tarefa.iniciadaEm = agoraISO();
-    tarefa.tentativas++;
-    return d;
-  });
-  await gravar(ARQ_ATUAL, { versao: 1, atual: { id, tipo: tarefa.tipo, titulo: tarefa.titulo, iniciadaEm: tarefa.iniciadaEm } });
-  let resultado = null; let erro = null; let estadoFinal = 'concluida';
   try {
-    // cancelamento que chegou antes do executor começar a ouvir o sinal
-    if (controle.signal.aborted) throw Object.assign(new Error('Cancelada'), { tipo: 'cancelada' });
-    resultado = await executores[tarefa.tipo](tarefa.params, { sinal: controle.signal, tarefa });
-    if (controle.signal.aborted) throw Object.assign(new Error('Cancelada'), { tipo: 'cancelada' });
-  } catch (e) {
-    erro = e.message?.slice(0, 600) || String(e);
-    estadoFinal = e.tipo === 'cancelada' ? 'cancelada' : 'falhou';
-    console.error(`[fila] ${tarefa.tipo} falhou:`, erro);
-  }
-  let finalizada = null;
-  await atualizar(ARQ_FILA, padraoFila, (d) => {
-    const i = d.tarefas.findIndex((x) => x.id === id);
-    if (i === -1) return d;
-    const t = d.tarefas[i];
-    t.terminadaEm = agoraISO();
-    t.erro = erro;
-    t.resultado = resultado;
-    if (estadoFinal === 'falhou' && t.tentativas < t.maxTentativas) {
-      t.estado = 'aguardando-tentativa';
-      t.proximaTentativaEm = new Date(Date.now() + ESPERA_RETENTATIVA).toISOString();
+    let tarefa;
+    await atualizar(ARQ_FILA, padraoFila, (d) => {
+      tarefa = d.tarefas.find((x) => x.id === id);
+      if (!tarefa) return d; // cancelada entre a escolha e o início
+      tarefa.estado = 'executando';
+      tarefa.iniciadaEm = agoraISO();
+      tarefa.tentativas++;
       return d;
+    });
+    if (!tarefa) return;
+    await gravar(ARQ_ATUAL, { versao: 1, atual: { id, tipo: tarefa.tipo, titulo: tarefa.titulo, iniciadaEm: tarefa.iniciadaEm, pid: null } });
+    // guarda o PID do claude.exe: se o servidor cair, o próximo início encerra o órfão
+    claude.ganchos.aoIniciar = (pid) => { gravar(ARQ_ATUAL, { versao: 1, atual: { id, tipo: tarefa.tipo, titulo: tarefa.titulo, iniciadaEm: tarefa.iniciadaEm, pid } }).catch(() => {}); };
+    let resultado = null; let erro = null; let estadoFinal = 'concluida'; let cota = false;
+    try {
+      // cancelamento que chegou antes do executor começar a ouvir o sinal
+      if (controle.signal.aborted) throw Object.assign(new Error('Cancelada'), { tipo: 'cancelada' });
+      resultado = await executores[tarefa.tipo](tarefa.params, { sinal: controle.signal, tarefa });
+      if (controle.signal.aborted) throw Object.assign(new Error('Cancelada'), { tipo: 'cancelada' });
+    } catch (e) {
+      erro = e.message?.slice(0, 600) || String(e);
+      estadoFinal = e.tipo === 'cancelada' ? 'cancelada' : 'falhou';
+      cota = e.tipo === 'cota';
+      console.error(`[fila] ${tarefa.tipo} falhou:`, erro);
+    } finally {
+      claude.ganchos.aoIniciar = null;
     }
-    t.estado = estadoFinal;
-    finalizada = t;
-    d.tarefas.splice(i, 1);
-    return d;
-  });
-  if (finalizada) await arquivar(finalizada);
-  await gravar(ARQ_ATUAL, padraoAtual());
-  rodando = null;
+    let finalizada = null;
+    await atualizar(ARQ_FILA, padraoFila, (d) => {
+      const i = d.tarefas.findIndex((x) => x.id === id);
+      if (i === -1) return d;
+      const t = d.tarefas[i];
+      t.terminadaEm = agoraISO();
+      t.erro = erro;
+      t.resultado = resultado;
+      if (cota) {
+        // cota do plano esgotada: não gasta tentativa; a fila inteira espera e tenta de novo depois
+        t.tentativas = Math.max(0, t.tentativas - 1);
+        t.estado = 'aguardando-tentativa';
+        t.erro = 'Cota do plano do Claude esgotada; nova tentativa automática mais tarde.';
+        d.pausaCotaAte = new Date(Date.now() + ESPERA_COTA).toISOString();
+        t.proximaTentativaEm = d.pausaCotaAte;
+        return d;
+      }
+      if (estadoFinal === 'falhou' && t.tentativas < t.maxTentativas) {
+        t.estado = 'aguardando-tentativa';
+        t.proximaTentativaEm = new Date(Date.now() + ESPERA_RETENTATIVA).toISOString();
+        return d;
+      }
+      t.estado = estadoFinal;
+      finalizada = t;
+      d.tarefas.splice(i, 1);
+      return d;
+    });
+    if (finalizada) await arquivar(finalizada);
+    await gravar(ARQ_ATUAL, padraoAtual());
+  } finally {
+    rodando = null; // nunca deixa a fila travada, mesmo se uma escrita falhar
+  }
 }
 
 /** Mantém as três próximas aulas prontas, respeitando o limite diário de gerações automáticas. */
@@ -234,6 +268,7 @@ export async function estado() {
     ultimas: h.tarefas.filter((t) => t.estado === 'concluida').slice(0, 8).map(resumir),
     erros: h.tarefas.filter((t) => t.estado === 'falhou').slice(0, 5).map(resumir),
     pausadaAuto: !!d.pausadaAuto,
+    pausaCotaAte: d.pausaCotaAte && Date.parse(d.pausaCotaAte) > Date.now() ? d.pausaCotaAte : null,
     automaticoAtivo: p.preferencias.geracaoAutomatica,
     geracoesAutoHoje: autoHoje,
     limiteAutoDia: p.preferencias.limiteGeracoesDia,

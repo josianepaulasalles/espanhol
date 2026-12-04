@@ -2,7 +2,7 @@
 import { fsrs, generatorParameters, createEmptyCard, Rating, State } from 'ts-fsrs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { ler, atualizar } from '../util/armazenamento.mjs';
+import { ler, atualizar, gravar, acrescentarLinha, lerLinhas, listarDados } from '../util/armazenamento.mjs';
 import { novoId, slugify, RE_ID } from '../util/seguranca.mjs';
 import { chaveCartao, compararResposta } from '../util/texto.mjs';
 import { diaDeEstudo, fimDoDiaDeEstudo, somarDias, inicioDaSemana } from '../util/tempo.mjs';
@@ -289,12 +289,40 @@ export async function previsaoHoje() {
   return { ...s.contagem, minutosEstimados: s.minutosEstimados, acumulo: s.acumulo, hoje: s.hoje };
 }
 
+// ---------- histórico de revisões (JSON Lines por mês: revisoes/AAAA-MM.jsonl) ----------
+const arqMes = (iso) => `revisoes/${iso.slice(0, 7)}.jsonl`;
+
+/** Todas as revisões (ou só dos meses a partir de `desdeMes` 'AAAA-MM'). */
+export async function lerRevisoes(desdeMes = '') {
+  const arquivos = (await listarDados('revisoes')).filter((n) => /^\d{4}-\d{2}\.jsonl$/.test(n)).sort();
+  const out = [];
+  for (const n of arquivos) if (!desdeMes || n.slice(0, 7) >= desdeMes) out.push(...(await lerLinhas(`revisoes/${n}`)));
+  return out;
+}
+
+/** Converte o revisoes.json antigo (arquivo único) para os arquivos mensais, uma vez. */
+export async function migrarRevisoes() {
+  const antigo = await ler(ARQ_REV, null);
+  if (!antigo?.revisoes?.length) return 0;
+  const existentes = new Set((await lerRevisoes()).map((r) => r.id));
+  let n = 0;
+  for (const r of antigo.revisoes) {
+    if (existentes.has(r.id)) continue;
+    await acrescentarLinha(arqMes(r.em), r);
+    n++;
+  }
+  await gravar(ARQ_REV, { versao: 1, revisoes: [], migradoEm: new Date().toISOString(), migradas: antigo.revisoes.length });
+  return n;
+}
+
 // ---------- revisão ----------
 /**
- * Registra uma resposta. `idRevisao` (gerado pela interface) torna a operação
- * idempotente: reenviar o mesmo id não reagenda nem soma XP.
+ * Registra uma resposta. Idempotente pelo `idRevisao` (a interface reaproveita o mesmo id
+ * ao reenviar): a checagem é feita dentro da trava do arquivo de cartões, guardando os
+ * últimos ids no próprio cartão. `repsAntes` (quantas repetições o cartão tinha quando a
+ * sessão o mostrou) impede revisar de novo um cartão já revisado em outro aparelho.
  */
-export async function revisar({ cartaoId, nota, modo = 'reconhecimento', tempoMs = 0, idRevisao, resposta = null }) {
+export async function revisar({ cartaoId, nota, modo = 'reconhecimento', tempoMs = 0, idRevisao, resposta = null, repsAntes = null }) {
   if (![1, 2, 3, 4].includes(Number(nota))) throw Object.assign(new Error('nota inválida'), { status: 400 });
   if (typeof idRevisao !== 'string' || !/^[a-z0-9-]{8,80}$/.test(idRevisao)) throw Object.assign(new Error('idRevisao inválido'), { status: 400 });
   const rating = [null, Rating.Again, Rating.Hard, Rating.Good, Rating.Easy][Number(nota)];
@@ -304,60 +332,52 @@ export async function revisar({ cartaoId, nota, modo = 'reconhecimento', tempoMs
   const hoje = diaDeEstudo(agora, fuso);
   const sched = await agendador();
 
-  // idempotência: já registrada?
-  const revs = await ler(ARQ_REV, padraoRev);
-  const ja = revs.revisoes.find((r) => r.id === idRevisao);
-  if (ja) {
-    const c = await obter(ja.cartaoId);
-    return { duplicado: true, cartao: c, revisao: ja, reapresentar: false, xpGanho: 0 };
-  }
-
-  let antes; let depois; let eraNovo = false; let cartaoFinal;
+  let antes; let depois; let eraNovo = false; let cartaoFinal; let situacao = 'nova';
   await atualizar(ARQ, padrao, (d) => {
     const c = d.cartoes.find((x) => x.id === cartaoId);
     if (!c) throw Object.assign(new Error('cartão não encontrado'), { status: 404 });
+    c.stats = c.stats || { acertos: 0, erros: 0, errosRecentes: [] };
+    cartaoFinal = c;
+    if ((c.stats.idsRecentes || []).includes(idRevisao)) { situacao = 'duplicada'; return d; }
+    if (Number.isInteger(repsAntes) && repsAntes !== c.fsrs.reps) { situacao = 'desatualizada'; return d; }
     antes = { ...c.fsrs };
     eraNovo = c.fsrs.state === State.New;
     const r = sched.next(paraCard(c.fsrs), agora, rating);
     c.fsrs = deCard(r.card);
     depois = c.fsrs;
-    c.stats = c.stats || { acertos: 0, erros: 0, errosRecentes: [] };
     if (Number(nota) === 1) {
       c.stats.erros++;
       c.stats.errosRecentes = [...(c.stats.errosRecentes || []), hoje].slice(-10);
     } else c.stats.acertos++;
     c.stats.ultimaRevisao = agora.toISOString();
     c.stats.ultimasNotas = [...(c.stats.ultimasNotas || []), Number(nota)].slice(-6);
+    c.stats.idsRecentes = [...(c.stats.idsRecentes || []), idRevisao].slice(-20);
     if (eraNovo) c.stats.introduzidoEm = hoje;
-    cartaoFinal = c;
     return d;
   }, validarArquivoCartoes);
+
+  const cartaoResposta = () => ({ ...cartaoFinal, recuperacao: recuperacao(cartaoFinal.fsrs, agora, sched), estadoNome: ESTADOS[cartaoFinal.fsrs.state] });
+  if (situacao !== 'nova') {
+    return { duplicado: situacao === 'duplicada', desatualizado: situacao === 'desatualizada', cartao: cartaoResposta(), reapresentar: false, xpGanho: 0 };
+  }
 
   const registro = {
     id: idRevisao, cartaoId, nota: Number(nota), modo: String(modo).slice(0, 30),
     em: agora.toISOString(), dia: hoje, tempoMs: Math.max(0, Math.min(600000, Number(tempoMs) || 0)),
     resposta: resposta ? String(resposta).slice(0, 200) : null,
-    antes: { state: antes.state, due: antes.due, stability: antes.stability, difficulty: antes.difficulty },
+    antes: { state: antes.state, due: antes.due, stability: antes.stability, difficulty: antes.difficulty, reps: antes.reps },
     depois: { state: depois.state, due: depois.due, stability: depois.stability, difficulty: depois.difficulty, scheduled_days: depois.scheduled_days },
   };
-  const { resultado: dup } = await atualizar(ARQ_REV, padraoRev, (d, ctx) => {
-    if (d.revisoes.some((r) => r.id === idRevisao)) { ctx.resultado = true; return d; }
-    d.revisoes.push(registro);
-    ctx.resultado = false;
-    return d;
+  await acrescentarLinha(arqMes(registro.em), registro);
+  const xp = await diario.registrar(`cartao:${idRevisao}`, {
+    xp: diario.XP.cartao,
+    campos: { cartoesRevisados: 1, novosIntroduzidos: eraNovo ? 1 : 0 },
+    competencia: 'lexico',
   });
-  let xp = { xpGanho: 0, metaAtingidaAgora: false };
-  if (!dup) {
-    xp = await diario.registrar(`cartao:${idRevisao}`, {
-      xp: diario.XP.cartao,
-      campos: { cartoesRevisados: 1, novosIntroduzidos: eraNovo ? 1 : 0 },
-      competencia: 'lexico',
-    });
-  }
   // reapresenta na mesma sessão se voltou a vencer em até 20 min
   const reapresentar = Date.parse(depois.due) - agora.getTime() <= 20 * 60_000;
   return {
-    duplicado: dup, cartao: { ...cartaoFinal, recuperacao: recuperacao(cartaoFinal.fsrs, agora, sched), estadoNome: ESTADOS[cartaoFinal.fsrs.state] },
+    duplicado: false, cartao: cartaoResposta(),
     revisao: registro, reapresentar, xpGanho: xp.xpGanho, metaAtingidaAgora: xp.metaAtingidaAgora,
   };
 }
@@ -450,8 +470,7 @@ export async function excluir(id) {
 
 /** Histórico de revisões de um cartão. */
 export async function historicoCartao(id) {
-  const revs = await ler(ARQ_REV, padraoRev);
-  return revs.revisoes.filter((r) => r.cartaoId === id);
+  return (await lerRevisoes()).filter((r) => r.cartaoId === id);
 }
 
 // ---------- métricas ----------
@@ -463,7 +482,7 @@ export async function metricas() {
   const fimDia = fimDoDiaDeEstudo(agora, fuso);
   const sched = await agendador();
   const cartoes = await listarTodos();
-  const revs = (await ler(ARQ_REV, padraoRev)).revisoes;
+  const revs = await lerRevisoes();
   const semanaIni = inicioDaSemana(hoje);
   const cats = { novo: 0, consolidacao: 0, dominado: 0, suspenso: 0 };
   let somaR = 0; let nR = 0;

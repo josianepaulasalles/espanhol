@@ -13,7 +13,17 @@ export function disponivel() {
  * Roda um pedido. `prompt` vai pelo stdin (sem interpolação em shell).
  * Retorna { json, texto, custo, duracaoMs }. Lança erro com .tipo em falhas.
  */
-export function executar(prompt, { timeoutMs = 15 * 60_000, sinal, modelo = process.env.ESPANHOL_MODELO || '' } = {}) {
+// Mensagens de limite de uso do plano (cota): a fila espera em vez de falhar de vez.
+export const RE_COTA = /session limit|usage limit|rate limit|hit your .*limit|limit reached|resets? (at )?\d/i;
+function erroDoClaude(texto) {
+  const msg = String(texto || '').slice(0, 400);
+  return Object.assign(new Error('O Claude devolveu erro: ' + msg), { tipo: RE_COTA.test(msg) ? 'cota' : 'claude' });
+}
+
+// A fila (uma tarefa por vez) registra aqui quem quer saber o PID do processo filho.
+export const ganchos = { aoIniciar: null };
+
+export function executar(prompt, { timeoutMs = 15 * 60_000, sinal, modelo = process.env.ESPANHOL_MODELO || '', aoIniciar } = {}) {
   return new Promise((resolve, reject) => {
     if (sinal?.aborted) return reject(Object.assign(new Error('Cancelada'), { tipo: 'cancelada' }));
     if (!disponivel()) {
@@ -39,6 +49,8 @@ export function executar(prompt, { timeoutMs = 15 * 60_000, sinal, modelo = proc
       windowsHide: true,
       stdio: ['pipe', 'pipe', 'pipe'],
     });
+    const avisar = aoIniciar || ganchos.aoIniciar;
+    if (avisar && filho.pid) { try { avisar(filho.pid); } catch { /* opcional */ } }
     let out = ''; let err = '';
     let terminou = false;
     const fim = (fn) => { if (!terminou) { terminou = true; clearTimeout(timer); fn(); } };
@@ -58,11 +70,11 @@ export function executar(prompt, { timeoutMs = 15 * 60_000, sinal, modelo = proc
     filho.on('close', (codigo) => fim(() => {
       let env;
       try { env = JSON.parse(out); } catch {
-        return reject(Object.assign(new Error(`Saída inesperada do Claude (código ${codigo}): ${(err || out).slice(0, 400)}`), { tipo: 'saida' }));
+        const bruto = (err || out).slice(0, 400);
+        return reject(Object.assign(new Error(`Saída inesperada do Claude (código ${codigo}): ${bruto}`), { tipo: RE_COTA.test(bruto) ? 'cota' : 'saida' }));
       }
-      if (env.is_error || env.subtype?.startsWith?.('error')) {
-        return reject(Object.assign(new Error('O Claude devolveu erro: ' + String(env.result || env.subtype).slice(0, 400)), { tipo: 'claude' }));
-      }
+      if (env.is_error || env.subtype?.startsWith?.('error')) return reject(erroDoClaude(env.result || env.subtype));
+      if (RE_COTA.test(String(env.result || '')) && !/[{]/.test(String(env.result || ''))) return reject(erroDoClaude(env.result));
       const texto = String(env.result || '');
       let json;
       try { json = extrairJson(texto); } catch (e) {

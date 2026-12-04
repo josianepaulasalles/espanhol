@@ -160,6 +160,8 @@ export function criarExercicio(ex, { ref, numero, total, tentativaAnterior, aoRe
   const btn = h('button.btn.btn-escuro', { type: 'button' }, ex.tipo === 'aberta' ? 'Enviar para correção' : 'Verificar');
   acoes.append(btn);
 
+  // um id por tentativa: reenviar depois de falha de rede não registra duas vezes
+  const idTentativa = novoIdLocal('t');
   async function enviar() {
     const resposta = obter();
     if (resposta === null || (Array.isArray(resposta) && !resposta.length)) {
@@ -167,7 +169,6 @@ export function criarExercicio(ex, { ref, numero, total, tentativaAnterior, aoRe
       return;
     }
     btn.disabled = true;
-    const idTentativa = novoIdLocal('t');
     try {
       const r = await api.post('/api/exercicios/responder', { ref, exercicioId: ex.id, resposta, idTentativa });
       marcarResultado(r);
@@ -237,7 +238,12 @@ export function blocoFeedback(ex, r, { ref } = {}) {
   const ic = { certo: 'certo', parcial: 'quase', errado: 'errado', pendente: 'relogio' }[res];
   const caixa = h('div.feedback', { class: res, role: 'status' }, h('h4', icone(ic), titulo));
   if (res === 'pendente' && !r.correcao) {
-    caixa.append(h('p', 'O Claude está lendo sua resposta. Você pode continuar; a correção aparece aqui quando ficar pronta.'));
+    caixa.append(h('p', 'O Claude está lendo sua resposta. Você pode continuar; a correção aparece aqui quando ficar pronta.'),
+      h('p.sutil', 'Se a correção demorar (por exemplo, quando a cota do plano do Claude acaba), ela fica na fila e é refeita depois. Sua resposta está guardada.'),
+      h('div', h('button.btn.btn-fantasma', { type: 'button', onclick: async (e) => {
+        const b = e.currentTarget; b.disabled = true;
+        try { await api.post('/api/exercicios/analisar', { idTentativa: r.id }); toast('Correção pedida de novo.'); } catch (er) { toastErro(er); b.disabled = false; }
+      } }, 'Pedir correção de novo')));
     return caixa;
   }
   const dl = h('dl');

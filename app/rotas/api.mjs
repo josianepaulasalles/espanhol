@@ -418,13 +418,22 @@ r('GET', '/api/evolucao', async () => {
 });
 
 // ---------- exportar, backup, restaurar ----------
-const ARQUIVOS_DADOS = ['perfil.json', 'plano.json', 'progresso.json', 'cartoes.json', 'revisoes.json', 'meus-postits.json', 'postits-originais.json', 'tentativas.json', 'erros.json', 'avaliacoes.json', 'diario.json', 'fila.json', 'tarefa.json', 'historico-tarefas.json', 'conjuntos.json', 'rascunhos.json', 'analises.json'];
+const ARQUIVOS_DADOS = ['perfil.json', 'plano.json', 'progresso.json', 'cartoes.json', 'meus-postits.json', 'postits-originais.json', 'tentativas.json', 'erros.json', 'avaliacoes.json', 'diario.json', 'fila.json', 'tarefa.json', 'historico-tarefas.json', 'conjuntos.json', 'rascunhos.json', 'analises.json'];
 
 r('GET', '/api/exportar', async ({ res }) => {
   const pacote = { formato: 'espanhol-josiane', versao: 1, exportadoEm: new Date().toISOString(), arquivos: {} };
   for (const a of ARQUIVOS_DADOS) {
     const d = await lerDados(a, null);
     if (d) pacote.arquivos[a] = d;
+  }
+  // histórico de revisões (arquivos mensais) e aulas preparadas também vão no pacote;
+  // os arquivos brutos dos materiais (PDF, áudio) não: estão na pasta dados/materiais
+  pacote.revisoes = await cartoes.lerRevisoes();
+  pacote.aulas = {};
+  const cat = await curso.catalogo();
+  for (const a of cat.aulas) {
+    const aula = curso.aulaPronta(a.id) ? await curso.obterAula(a.id) : null;
+    if (aula) pacote.aulas[a.id] = aula;
   }
   const corpo = JSON.stringify(pacote, null, 1);
   res.writeHead(200, {
@@ -454,7 +463,18 @@ r('POST', '/api/restaurar', async ({ req }) => {
   }
   const antes = await backup('antes-de-restaurar');
   for (const n of nomes) await gravar(n, pacote.arquivos[n]);
-  return { restaurados: nomes, backupAnterior: path.basename(antes) };
+  let revisoes = 0; let aulas = 0;
+  if (Array.isArray(pacote.revisoes)) {
+    // o histórico atual já está no backup acima; substitui pelos do pacote
+    await fsp.rm(path.join(DADOS, 'revisoes'), { recursive: true, force: true });
+    await gravar('revisoes.json', { versao: 1, revisoes: pacote.revisoes.filter((r) => r && typeof r.id === 'string' && typeof r.em === 'string') });
+    revisoes = await cartoes.migrarRevisoes();
+  }
+  for (const [slug, aula] of Object.entries(pacote.aulas || {})) {
+    if (!RE_SLUG.test(slug) || !(await curso.aulaCatalogo(slug))) continue;
+    try { await curso.gravarAula(slug, aula, aula.origem === 'construcao' ? 'construcao' : 'claude'); aulas++; } catch { /* aula inválida no pacote: ignora */ }
+  }
+  return { restaurados: nomes, revisoes, aulas, backupAnterior: path.basename(antes) };
 });
 
 // ---------- despacho ----------

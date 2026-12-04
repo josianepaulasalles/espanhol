@@ -31,7 +31,8 @@ export function compararResposta(resposta, aceitas) {
 
 /** Chave para detectar cartões duplicados. */
 export function chaveCartao(palavra, sentido) {
-  return `${semAcentos(palavra)}|${semAcentos(sentido || '')}`;
+  // mantém acentos e ñ: "más" ≠ "mas", "año" ≠ "ano" (tilde diacrítica)
+  return `${normalizar(palavra)}|${normalizar(sentido || '')}`;
 }
 
 export function contarPalavras(t) {

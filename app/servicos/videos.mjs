@@ -29,13 +29,13 @@ function rodar(args, timeoutMs = 60_000) {
 /** Busca no YouTube: devolve candidatos { id, titulo, duracao, canal }. */
 export async function buscar(termo, n = 8) {
   const t = String(termo).replace(/[\r\n"]/g, ' ').slice(0, 120);
-  const out = await rodar([`ytsearch${Math.min(15, n)}:${t}`, '--flat-playlist', '--no-warnings', '--print', '%(id)s|%(title)s|%(duration)s|%(channel)s']);
+  // campos em JSON: um "|" no título ou no canal não embaralha nada
+  const out = await rodar([`ytsearch${Math.min(15, n)}:${t}`, '--flat-playlist', '--no-warnings', '--print', '%(.{id,title,duration,channel})j']);
   const lista = out.split(/\r?\n/).filter(Boolean).map((l) => {
-    const [id, ...resto] = l.split('|');
-    const canal = resto.pop();
-    const duracao = Number(resto.pop());
-    return { id, titulo: resto.join('|'), duracao: Number.isFinite(duracao) ? duracao : null, canal };
-  }).filter((v) => /^[A-Za-z0-9_-]{11}$/.test(v.id) && v.duracao && v.duracao > 45 && v.duracao < 3600);
+    let o; try { o = JSON.parse(l); } catch { return null; }
+    const duracao = Number(o.duration);
+    return { id: String(o.id || ''), titulo: String(o.title || ''), duracao: Number.isFinite(duracao) ? duracao : null, canal: String(o.channel || '') };
+  }).filter((v) => v && /^[A-Za-z0-9_-]{11}$/.test(v.id) && v.duracao && v.duracao > 45 && v.duracao < 3600);
   const agora = Date.now();
   for (const v of lista) cacheCandidatos.set(v.id, { ...v, em: agora });
   return lista;
@@ -44,10 +44,11 @@ export async function buscar(termo, n = 8) {
 /** Confirma metadados de um vídeo específico (existe, é incorporável). */
 export async function verificar(id) {
   if (!/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('id inválido');
-  const out = await rodar(['--skip-download', '--no-warnings', '--print', '%(id)s|%(title)s|%(duration)s|%(channel)s|%(language)s|%(playable_in_embed)s', `https://www.youtube.com/watch?v=${id}`]);
-  const [vid, titulo, duracao, canal, idioma, embed] = out.trim().split('|');
-  if (vid !== id) throw new Error('vídeo não confirmado');
-  const meta = { id, titulo, duracao: Number(duracao), canal, idioma: idioma === 'NA' ? null : idioma, incorporavel: embed !== 'False' };
+  const out = await rodar(['--skip-download', '--no-warnings', '--print', '%(.{id,title,duration,channel,language,playable_in_embed})j', `https://www.youtube.com/watch?v=${id}`]);
+  let o;
+  try { o = JSON.parse(out.trim().split(/\r?\n/).pop()); } catch { throw new Error('vídeo não confirmado'); }
+  if (o.id !== id) throw new Error('vídeo não confirmado');
+  const meta = { id, titulo: String(o.title || ''), duracao: Number(o.duration), canal: String(o.channel || ''), idioma: o.language || null, incorporavel: o.playable_in_embed !== false };
   cacheCandidatos.set(id, { ...meta, em: Date.now() });
   return meta;
 }

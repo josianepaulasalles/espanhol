@@ -89,7 +89,7 @@ export async function render(pag) {
   pag.append(h('section.card.pilha', h('h2', 'Foto e dados'),
     h('div.linha-flex', foto, h('button.btn', { type: 'button', onclick: () => foto.click() }, 'Trocar foto'),
       p.temFoto ? h('button.btn.btn-fantasma', { type: 'button', onclick: async () => { try { await api.del('/api/perfil/foto'); await atualizarPerfil(); location.hash = `#/perfil?t=${Date.now()}`; } catch (er) { toastErro(er); } } }, 'Remover foto') : null),
-    h('p.texto-2', 'Seus dados ficam na pasta "dados" do projeto, no seu PC. Um backup automático é feito uma vez por dia na pasta "backups". Quando o Claude prepara aulas, corrige ou analisa materiais, o conteúdo necessário é enviado ao serviço de IA.'),
+    h('p.texto-2', 'Seus dados ficam na pasta "dados" do projeto, no seu PC. Um backup automático é feito uma vez por dia na pasta "backups" (sem os arquivos originais dos materiais, que ficam em dados/materiais). "Exportar meus dados" leva cartões, histórico, aulas preparadas, erros, post-its e progresso. Quando o Claude prepara aulas, corrige ou analisa materiais, o conteúdo necessário é enviado ao serviço de IA.'),
     h('div.linha-flex',
       h('a.btn', { href: '/api/exportar', download: '' }, 'Exportar meus dados'),
       h('button.btn', { type: 'button', onclick: async () => { try { const r = await api.post('/api/backup'); toast(`Backup criado: ${r.pasta}`); } catch (er) { toastErro(er); } } }, 'Fazer backup agora'),

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { PORTA, HOST, PUBLICO, DADOS, RAIZ } from './config.mjs';
 import { verificarHostOrigem } from './util/seguranca.mjs';
 import { json, erro } from './util/http.mjs';
-import { limparTemporarios, backup } from './util/armazenamento.mjs';
+import { limparTemporarios, backupDiarioSeNecessario } from './util/armazenamento.mjs';
 import { despachar } from './rotas/api.mjs';
 import * as fila from './servicos/fila.mjs';
 import * as curso from './servicos/curso.mjs';
@@ -95,13 +95,12 @@ async function iniciar() {
   await fsp.mkdir(path.join(DADOS, 'materiais'), { recursive: true });
   const removidos = await limparTemporarios();
   if (removidos) console.log(`[início] ${removidos} arquivo(s) temporário(s) de uma queda anterior removidos`);
-  // backup diário automático na primeira inicialização do dia
-  const marca = path.join(DADOS, '.ultimo-backup');
-  const hoje = new Date().toISOString().slice(0, 10);
-  const ultimo = fs.existsSync(marca) ? fs.readFileSync(marca, 'utf8').trim() : '';
-  if (ultimo !== hoje && fs.existsSync(path.join(DADOS, 'perfil.json'))) {
-    try { await backup('auto'); fs.writeFileSync(marca, hoje); } catch (e) { console.error('[backup]', e.message); }
-  }
+  // backup diário automático: ao iniciar e de hora em hora (o servidor pode ficar dias ligado)
+  const fazerBackup = () => backupDiarioSeNecessario().catch((e) => console.error('[backup]', e.message));
+  await fazerBackup();
+  setInterval(fazerBackup, 60 * 60_000).unref();
+  // histórico de revisões antigo (um JSON só) passa para arquivos mensais
+  await cartoes.migrarRevisoes();
   const semeadas = await curso.semearAulasIniciais();
   if (semeadas) console.log(`[início] ${semeadas} aula(s) inicial(is) disponível(is)`);
   // perfil já configurado mas sem banco (ex.: banco chegou depois): importa sem duplicar

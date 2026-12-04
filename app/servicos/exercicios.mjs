@@ -66,7 +66,7 @@ function producoesDaAula(aula) {
   return out;
 }
 
-function encontrarExercicio(conj, id) {
+export function encontrarExercicio(conj, id) {
   return conj.exercicios.find((e) => e.id === id) || (conj.extras || []).find((e) => e.id === id) || null;
 }
 
@@ -202,7 +202,7 @@ async function aplicarResultado(t, ex) {
     assunto: ex.assunto, competencia: ex.competencia, nivel: ex.nivel,
     tipoErro: t.tipoErro || (ex.competencia === 'lexico' ? 'lexico' : ex.competencia === 'leitura' ? 'compreensao' : 'gramatica'),
     resposta: t.respostaTexto, correcao: t.esperado, explicacao: ex.explicacao,
-    origem: { tentativaId: t.id, ref: t.ref, exercicioId: ex.id },
+    origem: { tentativaId: t.id, ref: t.ref, exercicioId: ex.id, chave: `tentativa:${t.id}` },
   });
   return diario.registrar(null, { campos: { erros: 1, exercicios: 1 }, competencia: ex.competencia });
 }
@@ -219,6 +219,9 @@ export async function aplicarCorrecao(idTentativa, correcao) {
     return d;
   });
   if (t.anterior === correcao.resultado && t.correcao) return t; // já aplicada
+  // a correção do Claude substitui o que a correção local registrou para esta tentativa
+  // (uma só ocorrência por assunto; nada fica se ele disser que estava certo)
+  await erros.desfazerOcorrencias(`tentativa:${t.id}`);
   const conj = await carregarConjunto(t.ref);
   const ex = (conj && encontrarExercicio(conj, t.exercicioId)) || { assunto: t.assunto, competencia: t.competencia, nivel: t.nivel };
   if (correcao.resultado === 'certo') {
@@ -228,13 +231,13 @@ export async function aplicarCorrecao(idTentativa, correcao) {
     // cada correção relevante vira ocorrência no banco de erros, pelo assunto que o Claude apontou
     const lista = (correcao.correcoes || []).slice(0, 6);
     if (!lista.length) {
-      await erros.registrarErro({ assunto: ex.assunto, competencia: ex.competencia, nivel: ex.nivel, tipoErro: 'gramatica', resposta: t.respostaTexto, correcao: correcao.versaoCorrigida || '', explicacao: correcao.comentarioGeral, origem: { tentativaId: t.id } });
+      await erros.registrarErro({ assunto: ex.assunto, competencia: ex.competencia, nivel: ex.nivel, tipoErro: 'gramatica', resposta: t.respostaTexto, correcao: correcao.versaoCorrigida || '', explicacao: correcao.comentarioGeral, origem: { tentativaId: t.id, chave: `tentativa:${t.id}` } });
     }
     for (const c of lista) {
       await erros.registrarErro({
         assunto: c.assunto || ex.assunto, competencia: ex.competencia, nivel: ex.nivel,
         tipoErro: c.tipoErro || 'gramatica', resposta: c.trecho, correcao: c.sugestao, explicacao: c.explicacao,
-        origem: { tentativaId: t.id },
+        origem: { tentativaId: t.id, chave: `tentativa:${t.id}` },
       });
     }
     await diario.registrar(null, { campos: { erros: 1 } });

@@ -74,6 +74,8 @@ export async function iniciarSessao(raiz, { extra = false } = {}) {
     const c = item.c;
     const modo = escolherModo(c);
     const t0 = Date.now();
+    // um id por cartão mostrado: reenviar depois de falha de rede não conta duas vezes
+    const idRevisao = novoIdLocal('rv');
     let respondido = false; let virado = false; let sugerida = null; let digitado = null;
     const ficha = h('article.ficha', { 'aria-live': 'polite', 'aria-label': 'Cartão' });
     const tags = h('div.ficha-modo', h('span', NOMES_MODO[modo]),
@@ -81,7 +83,9 @@ export async function iniciarSessao(raiz, { extra = false } = {}) {
       c.estadoNome === 'reaprendendo' ? h('span.chip.chip-coral', 'reaprendendo') : null,
       c.falsoCognato ? h('span.chip.chip-amarelo', 'falso cognato') : null);
     ficha.append(tags);
-    if (temVoz()) ficha.append(h('button.btn.btn-fantasma.btn-icone.ouvir', { type: 'button', 'aria-label': 'Ouvir', onclick: () => falar(modo === 'lacuna' ? c.lacuna.replace('___', c.respostaLacuna) : c.palavra) }, icone('som')));
+    // na frente, o áudio só aparece quando não entrega a resposta
+    const botaoOuvir = () => h('button.btn.btn-fantasma.btn-icone.ouvir', { type: 'button', 'aria-label': 'Ouvir', onclick: () => falar(modo === 'lacuna' ? c.lacuna.replace('___', c.respostaLacuna) : c.palavra) }, icone('som'));
+    if (temVoz() && (modo === 'reconhecimento' || modo === 'auditivo')) ficha.append(botaoOuvir());
 
     // frente
     let esperadoModo = modo;
@@ -104,10 +108,16 @@ export async function iniciarSessao(raiz, { extra = false } = {}) {
     }
 
     // resposta digitada (opcional)
-    const entrada = h('input.entrada', { type: 'text', placeholder: modo === 'reconhecimento' || modo === 'auditivo' ? 'Digite o significado (opcional)' : 'Digite em espanhol (opcional)', 'aria-label': 'Sua resposta', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', lang: modo === 'reconhecimento' || modo === 'auditivo' ? 'pt-BR' : 'es' });
+    // Digitar só nos modos em espanhol (resposta exata, corrigida automaticamente).
+    // Reconhecimento e áudio pedem o significado com as suas palavras: autoavaliação.
+    const escreve = !(modo === 'reconhecimento' || modo === 'auditivo');
+    const entrada = h('input.entrada', { type: 'text', placeholder: 'Digite em espanhol e tecle Enter (opcional)', 'aria-label': 'Sua resposta em espanhol', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', lang: 'es', hidden: !escreve });
     const resultadoDigitado = h('p', { 'aria-live': 'polite' });
     const mostrarBtn = h('button.btn.btn-escuro.btn-grande.btn-bloco', { type: 'button' }, 'Mostrar resposta');
     const frente = h('div.pilha-sm', entrada, resultadoDigitado, mostrarBtn);
+    // resposta digitada: a nota sai da correção (certo = Lembrei, acento = Difícil, errado = Não lembrei)
+    let notaAuto = null;
+    const continuarBtn = h('button.btn.btn-escuro.btn-grande.btn-bloco.continuar-fixo', { type: 'button', hidden: true, onclick: () => avaliar(notaAuto) }, 'Continuar');
     ficha.append(frente);
 
     const notas = h('div.notas', { role: 'group', 'aria-label': 'Como foi?', hidden: true }, NOTAS.map(([n, t]) => h('button.nota', { type: 'button', class: `nota-${n}`, dataset: { nota: n }, onclick: () => avaliar(n) }, t, h('small', `tecla ${n}`))));
@@ -121,13 +131,21 @@ export async function iniciarSessao(raiz, { extra = false } = {}) {
         try {
           const r = await api.post('/api/revisao/digitada', { cartaoId: c.id, resposta: digitado, modo: esperadoModo });
           sugerida = r.notaSugerida;
+          notaAuto = r.notaSugerida;
           resultadoDigitado.className = r.resultado === 'certo' ? 'alerta alerta-certo' : r.resultado === 'acento' ? 'alerta alerta-aviso' : 'alerta alerta-erro';
-          resultadoDigitado.textContent = r.resultado === 'certo' ? 'Certo.' : r.resultado === 'acento' ? `Quase: confira o acento (${r.esperado}).` : `Esperado: ${r.esperado}. Confirme a nota abaixo.`;
+          resultadoDigitado.textContent = r.resultado === 'certo' ? 'Certo.' : r.resultado === 'acento' ? `Quase: faltou o acento (${r.esperado}). Conta como difícil.` : `Errado. O certo é: ${r.esperado}. Ele volta daqui a pouco.`;
+          if (r.resultado === 'certo') som.acerto(); else som.erro();
         } catch { /* sem sugestão */ }
       }
       entrada.disabled = true;
       mostrarBtn.remove();
       ficha.append(verso(c, modo));
+      if (temVoz() && !ficha.querySelector('.ouvir')) ficha.append(botaoOuvir());
+      if (notaAuto) {
+        continuarBtn.hidden = false;
+        continuarBtn.focus({ preventScroll: true });
+        return;
+      }
       notas.hidden = false;
       notas.querySelectorAll('.nota').forEach((b) => b.classList.toggle('sugerida', Number(b.dataset.nota) === sugerida));
       (notas.querySelector('.sugerida') || notas.querySelector('.nota-3')).focus({ preventScroll: true });
@@ -139,10 +157,17 @@ export async function iniciarSessao(raiz, { extra = false } = {}) {
       if (respondido) return;
       respondido = true;
       notas.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      continuarBtn.disabled = true;
       try {
-        const r = await api.post('/api/revisao', { cartaoId: c.id, nota, modo, tempoMs: Date.now() - t0, idRevisao: novoIdLocal('rv'), resposta: digitado });
+        const r = await api.post('/api/revisao', { cartaoId: c.id, nota, modo, tempoMs: Date.now() - t0, idRevisao, resposta: digitado, repsAntes: c.fsrs.reps });
+        if (r.desatualizado) {
+          toast('Este cartão já foi revisado em outro aparelho; pulei para o próximo.');
+          proximo();
+          return;
+        }
         feitos++;
-        if (nota === 1) { erros++; som.erro(); } else { acertos++; som.acerto(); }
+        if (nota === 1) erros++; else acertos++;
+        if (!notaAuto) { if (nota === 1) som.erro(); else som.acerto(); } // digitada já tocou o som na correção
         if (r.xpGanho) { xp += r.xpGanho; seloXP(r.xpGanho, notas); }
         if (r.metaAtingidaAgora) { confete(); toast('Meta de XP do dia atingida.'); }
         // erro ou aprendizagem curta: volta nesta sessão, com limite para não repetir indefinidamente
@@ -154,6 +179,7 @@ export async function iniciarSessao(raiz, { extra = false } = {}) {
       } catch (e) {
         respondido = false;
         notas.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+        continuarBtn.disabled = false;
         toastErro(e);
       }
     }
@@ -161,10 +187,11 @@ export async function iniciarSessao(raiz, { extra = false } = {}) {
     teclas = (e) => {
       if (e.target === entrada && !virado) return;
       if (!virado && (e.key === ' ' || e.key === 'Enter') && e.target !== entrada) { e.preventDefault(); virar(); return; }
+      if (virado && notaAuto) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); avaliar(notaAuto); } return; }
       if (virado && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); avaliar(Number(e.key)); }
     };
-    limpar(area).append(h('div.pilha', ficha, notas));
-    if (modo !== 'reconhecimento') entrada.focus({ preventScroll: true }); else mostrarBtn.focus({ preventScroll: true });
+    limpar(area).append(h('div.pilha', ficha, notas, continuarBtn));
+    if (escreve) entrada.focus({ preventScroll: true }); else mostrarBtn.focus({ preventScroll: true });
   }
 
   function fim() {

@@ -116,7 +116,8 @@ async function corrigirAberta({ tentativaId }, { sinal }) {
   const t = await exercicios.obterTentativa(tentativaId);
   if (!t) throw new Error('tentativa não encontrada');
   const conj = await exercicios.carregarConjunto(t.ref);
-  const ex = conj?.exercicios.find((e) => e.id === t.exercicioId);
+  // escrever e discutir-N ficam em conj.extras: encontrarExercicio procura nos dois
+  const ex = conj ? exercicios.encontrarExercicio(conj, t.exercicioId) : null;
   if (!ex) throw new Error('exercício não encontrado');
   const p = await perfil.obter();
   const idioma = { pt: 'português do Brasil', es: 'espanhol', misto: 'português com termos em espanhol' }[p.preferencias.idiomaCorrecoes];
@@ -212,8 +213,13 @@ ${dados('material', { titulo: meta.titulo, data: meta.data, arquivos: meta.arqui
   let postitId = null;
   if (an.postit) postitId = (await postits.registrarOriginal(an.postit, { tipo: 'material', ref: materialId })).id;
   if (an.cartoes?.length) await cartoes.adicionar(an.cartoes, { tipo: 'material', ref: materialId });
-  for (const e of an.erros || []) {
-    await erros.registrarErro({ assunto: e.assunto, tipoErro: e.tipoErro || 'gramatica', resposta: e.resposta, correcao: e.correcao, explicacao: e.explicacao, origem: { materialId } });
+  // só entra no banco de erros dela o que veio de atividade marcada como respondida
+  // (a análise não presume autoria; o resto fica no resumo do material)
+  const respondido = meta.arquivos.some((a) => a.possivelRespondido);
+  if (respondido) {
+    for (const e of an.erros || []) {
+      await erros.registrarErro({ assunto: e.assunto, tipoErro: e.tipoErro || 'gramatica', resposta: e.resposta, correcao: e.correcao, explicacao: e.explicacao, origem: { materialId, chave: `material:${materialId}` } });
+    }
   }
   await materiais.registrarAnalise(materialId, an, { postitId });
   return { materialId, assuntos: an.assuntos.length, exercicios: an.exercicios?.length || 0 };

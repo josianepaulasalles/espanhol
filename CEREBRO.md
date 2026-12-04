@@ -21,6 +21,13 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
   (desvio consciente da seção 19 da especificação; mais seguro).
 - Ordem das etapas: fundação → vocabulário → curso (vocabulário é prioridade máxima).
 - Fila automática com teto diário (padrão 3) e pausa, porque cada geração usa a cota do plano.
+- Histórico de revisões em `dados/revisoes/AAAA-MM.jsonl` (só acréscimo); idempotência da
+  revisão guardada no próprio cartão (`stats.idsRecentes`) + `repsAntes` contra dois aparelhos
+  (2026-12-04, duplo de revisão).
+- Resposta digitada no flashcard dá a nota sozinha (certo = Lembrei, acento = Difícil,
+  errado = Não lembrei) e mostra só "Continuar"; reconhecimento e áudio não têm campo de
+  digitação (autoavaliação com 4 botões). Pedido da Josiane, 2026-12-04.
+- Cota do plano esgotada é erro do tipo `cota`: a fila pausa 30 min sem gastar tentativa.
 
 ## Armadilhas
 
@@ -37,8 +44,12 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
 - Grade CSS com conteúdo rolável estoura a largura no celular: `.pagina` usa
   `grid-template-columns: minmax(0, 1fr)`.
 - Cancelamento da fila: conferir `signal.aborted` antes de chamar o executor (corrida).
-- Limite de sessão do plano Claude aparece como erro da tarefa ("session limit"); a fila
-  registra e tenta de novo — não é defeito.
+- Editar código por script (node -e / sed / heredoc com template literal) come as barras
+  invertidas de expressões regulares (`d` virou `d` duas vezes). Para regex, use a
+  ferramenta de edição direta e confira com um teste.
+- O WMI desta máquina está com defeito ("Classe inválida"): `tasklist`, `taskkill` e
+  `Get-CimInstance` falham. `Parar-Espanhol.ps1` cai para `Stop-Process` e confere a porta;
+  a limpeza de `claude.exe` órfão (usa `tasklist`) não age aqui.
 
 ## Mapa
 
@@ -50,4 +61,5 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
 - Tailscale/iPhone (depende do login dela).
 - Revisão humana do espanhol das aulas e cartões gerados (feita por agentes e conferida
   por script; sem revisão de nativo).
-- Skill `~/.claude/skills/espanhol` criada sem passar pela `revisao-de-skill`.
+- `tentativas.json` ainda é regravado inteiro a cada resposta (cresce devagar; revisar se
+  ficar lento).

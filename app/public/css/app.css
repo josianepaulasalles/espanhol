@@ -480,3 +480,9 @@ canvas.confete { position: fixed; inset: 0; pointer-events: none; z-index: 95; w
   a { color: inherit; text-decoration: none; }
 }
 .gabarito-impressao { display: none; }
+
+/* Continuar da resposta digitada: sempre à vista, no rodapé da sessão */
+.continuar-fixo { position: sticky; bottom: calc(12px + var(--seguro-baixo)); z-index: 5; box-shadow: var(--sombra-alta); }
+@media (max-width: 900px) {
+  .continuar-fixo { bottom: calc(var(--barra-inferior) + var(--seguro-baixo) + 8px); }
+}

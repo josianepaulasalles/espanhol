@@ -32,9 +32,13 @@ const esperar = async (cond, ms = 8000) => {
 };
 
 test('uma tarefa por vez; manuais antes das automáticas', async () => {
-  await fila.enfileirar('explicar', { assunto: 'auto-1' }, { origem: 'auto' });
-  await fila.enfileirar('explicar', { assunto: 'auto-2' }, { origem: 'auto' });
-  await fila.enfileirar('explicar', { assunto: 'manual-1' }, { origem: 'manual' });
+  // as três entram juntas na fila antes de ela começar (enfileirar() já dispara o
+  // processamento; numa máquina carregada isso corria com o pedido manual)
+  const agora = Date.now();
+  const tarefa = (assunto, origem, i) => ({ id: `tf-ordem-${i}-teste`, tipo: 'explicar', params: { assunto }, chave: null, origem, prioridade: origem === 'manual' ? 0 : 1, estado: 'pendente', criadaEm: new Date(agora + i).toISOString(), iniciadaEm: null, terminadaEm: null, tentativas: 0, maxTentativas: 2, titulo: assunto, resultado: null, erro: null });
+  await arm.atualizar('fila.json', { versao: 1, tarefas: [], pausadaAuto: false }, (d) => {
+    d.tarefas.push(tarefa('auto-1', 'auto', 1), tarefa('auto-2', 'auto', 2), tarefa('manual-1', 'manual', 3));
+  });
   fila.iniciar();
   await esperar(async () => (await fila.estado()).ultimas.length >= 3);
   assert.equal(maxSimultaneas, 1);

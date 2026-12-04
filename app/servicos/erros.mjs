@@ -21,6 +21,15 @@ export async function registrarErro({ assunto, competencia = 'gramatica', nivel 
   const hoje = diaDeEstudo(new Date(), fuso);
   const { resultado } = await atualizar(ARQ, padrao, (d, ctx) => {
     let e = d.erros.find((x) => x.assunto === assunto);
+    // a mesma tentativa (ou material) conta no máximo uma vez por assunto:
+    // repetir a análise substitui a ocorrência em vez de somar reincidência
+    const chave = origem?.chave || null;
+    const repetida = e && chave ? e.ocorrencias.find((o) => o.origem?.chave === chave) : null;
+    if (repetida) {
+      Object.assign(repetida, { em: agoraISO(), dia: hoje, resposta: s(resposta, 400), correcao: s(correcao, 400), explicacao: s(explicacao, 1200), tipoErro, origem });
+      ctx.resultado = e;
+      return d;
+    }
     if (!e) {
       e = {
         id: novoId('er'), assunto: s(assunto, 80), competencia, nivel,
@@ -39,6 +48,7 @@ export async function registrarErro({ assunto, competencia = 'gramatica', nivel 
     e.ultimaOcorrencia = agoraISO();
     e.ultimoDiaErro = hoje;
     e.acertosDesdeUltimoErro = 0;
+    e.diasAcertoDesdeUltimoErro = [];
     if (e.reincidencias >= 1) mudarEstado(e, e.estado === 'em-reforco' ? 'em-reforco' : 'recorrente');
     ctx.resultado = e;
     return d;
@@ -55,11 +65,38 @@ export async function registrarAcerto(assunto, origem = null) {
     if (!e) { ctx.resultado = null; return d; }
     e.acertosDesdeUltimoErro++;
     e.acertosTotal = (e.acertosTotal || 0) + 1;
+    e.diasAcertoDesdeUltimoErro = [...new Set([...(e.diasAcertoDesdeUltimoErro || []), hoje])].slice(-10);
+    const diasDistintos = e.diasAcertoDesdeUltimoErro.length;
     const dias = e.ultimoDiaErro ? diferencaDias(e.ultimoDiaErro, hoje) : 99;
-    if (e.acertosDesdeUltimoErro >= 2) e.evidenciasMelhora = [...(e.evidenciasMelhora || []), { em: agoraISO(), acertosSeguidos: e.acertosDesdeUltimoErro, origem }].slice(-10);
-    if (e.acertosDesdeUltimoErro >= 4 && dias >= 5) mudarEstado(e, 'consolidado');
+    if (e.acertosDesdeUltimoErro >= 2) e.evidenciasMelhora = [...(e.evidenciasMelhora || []), { em: agoraISO(), acertosSeguidos: e.acertosDesdeUltimoErro, diasDistintos, origem }].slice(-10);
+    // consolidado: vários acertos seguidos, em pelo menos 3 dias diferentes, e longe do último erro
+    if (e.acertosDesdeUltimoErro >= 4 && diasDistintos >= 3 && dias >= 5) mudarEstado(e, 'consolidado');
     else if (e.acertosDesdeUltimoErro >= 2 && ['novo', 'recorrente', 'em-reforco'].includes(e.estado)) mudarEstado(e, 'melhorando');
     ctx.resultado = e;
+    return d;
+  });
+  return resultado;
+}
+
+/**
+ * Desfaz as ocorrências registradas por uma tentativa (ex.: o Claude disse que a resposta
+ * estava certa, ou a análise substitui a correção local).
+ */
+export async function desfazerOcorrencias(chave) {
+  if (!chave) return 0;
+  const { resultado } = await atualizar(ARQ, padrao, (d, ctx) => {
+    let n = 0;
+    for (const e of d.erros) {
+      const antes = e.ocorrencias.length;
+      e.ocorrencias = e.ocorrencias.filter((o) => o.origem?.chave !== chave);
+      const tirou = antes - e.ocorrencias.length;
+      if (!tirou) continue;
+      n += tirou;
+      e.reincidencias = Math.max(0, e.reincidencias - tirou);
+      if (e.reincidencias === 0 && e.estado === 'recorrente') mudarEstado(e, 'novo');
+    }
+    d.erros = d.erros.filter((e) => e.ocorrencias.length > 0);
+    ctx.resultado = n;
     return d;
   });
   return resultado;

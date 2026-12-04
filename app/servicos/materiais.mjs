@@ -4,7 +4,7 @@ import fss from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { MATERIAIS, RAIZ, PYTHON, LIMITES } from '../config.mjs';
-import { gravarAbs, lerAbs, dentro } from '../util/armazenamento.mjs';
+import { gravarAbs, lerAbs, atualizarAbs, dentro } from '../util/armazenamento.mjs';
 import { novoId, RE_ID, slugify } from '../util/seguranca.mjs';
 import { agoraISO } from '../util/tempo.mjs';
 import * as curso from './curso.mjs';
@@ -72,13 +72,15 @@ export async function obter(id) {
   return lerAbs(path.join(pasta(id), 'meta.json'), null);
 }
 
+// leitura-modificação-escrita serializada: upload, renomeação e fim de análise ao mesmo
+// tempo não apagam a mudança um do outro
 async function salvarMeta(id, fn) {
-  const meta = await obter(id);
-  if (!meta) throw Object.assign(new Error('material não encontrado'), { status: 404 });
-  const novo = (await fn(meta)) || meta;
-  novo.atualizadoEm = agoraISO();
-  await gravarAbs(path.join(pasta(id), 'meta.json'), novo);
-  return novo;
+  const { dados } = await atualizarAbs(path.join(pasta(id), 'meta.json'), null, async (meta) => {
+    const novo = (await fn(meta)) || meta;
+    novo.atualizadoEm = agoraISO();
+    return novo;
+  });
+  return dados;
 }
 
 export async function listar() {

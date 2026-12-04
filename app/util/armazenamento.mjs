@@ -35,15 +35,21 @@ async function lerArquivo(caminho, padrao) {
   } catch (e) {
     if (e.code === 'ENOENT') return clonar(typeof padrao === 'function' ? padrao() : padrao);
     if (e instanceof SyntaxError) {
-      // Arquivo corrompido: tenta o último .bak bom antes de desistir.
+      // Arquivo corrompido: guarda a cópia ruim à parte e restaura o último .bak bom
+      // no lugar (assim a próxima escrita não sobrescreve o .bak com o arquivo ruim).
       const bak = caminho + '.bak';
+      let dados;
       try {
-        const dados = JSON.parse(await fs.readFile(bak, 'utf8'));
-        console.error(`[dados] ${path.basename(caminho)} corrompido; usando .bak`);
-        return clonar(dados);
+        dados = JSON.parse(await fs.readFile(bak, 'utf8'));
       } catch {
         throw new Error(`Arquivo de dados corrompido: ${path.basename(caminho)}`);
       }
+      const carimbo = new Date().toISOString().replace(/[:.]/g, '-');
+      try { await fs.rename(caminho, `${caminho}.corrompido-${carimbo}`); } catch { /* segue */ }
+      try { await fs.copyFile(bak, caminho); } catch { /* segue com o .bak em memória */ }
+      cache.delete(caminho);
+      console.error(`[dados] ${path.basename(caminho)} corrompido; restaurado do .bak (cópia ruim guardada)`);
+      return clonar(dados);
     }
     throw e;
   }
@@ -143,7 +149,57 @@ export function gravarAbs(caminho, dados, validar) {
 }
 
 export function lerAbs(caminho, padrao = null) {
-  return lerArquivo(caminho, padrao);
+  const pend = filas.get(caminho);
+  return (pend ? pend.catch(() => {}) : Promise.resolve()).then(() => lerArquivo(caminho, padrao));
+}
+
+/** atualizar() para caminho absoluto dentro de dados/ (materiais), serializado. */
+export function atualizarAbs(caminho, padrao, fn, validar) {
+  if (!dentro(DADOS, caminho)) throw new Error('Caminho fora de dados/');
+  return enfileirar(caminho, async () => {
+    const atual = await lerArquivo(caminho, padrao);
+    if (atual === null || atual === undefined) {
+      const e = new Error('não encontrado'); e.status = 404; throw e;
+    }
+    const ctx = { resultado: undefined };
+    const novo = (await fn(atual, ctx)) ?? atual;
+    if (validar) validar(novo);
+    await escreverAtomico(caminho, novo);
+    return { dados: clonar(novo), resultado: ctx.resultado };
+  });
+}
+
+// ---------- registros só de acréscimo (JSON Lines por mês) ----------
+// Usado para o histórico de revisões, que cresce sem parar: cada resposta acrescenta
+// uma linha em vez de regravar um arquivo de megabytes.
+export function acrescentarLinha(nomeRel, objeto) {
+  const caminho = caminhoDados(nomeRel);
+  return enfileirar(caminho, async () => {
+    await fs.mkdir(path.dirname(caminho), { recursive: true });
+    const linha = JSON.stringify(objeto);
+    JSON.parse(linha);
+    const fh = await fs.open(caminho, 'a');
+    try { await fh.appendFile(linha + '\n', 'utf8'); await fh.sync(); } finally { await fh.close(); }
+  });
+}
+
+/** Lê todas as linhas válidas de um .jsonl (linha quebrada por queda é ignorada). */
+export async function lerLinhas(nomeRel) {
+  const caminho = caminhoDados(nomeRel);
+  const pend = filas.get(caminho);
+  if (pend) await pend.catch(() => {});
+  let texto;
+  try { texto = await fs.readFile(caminho, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
+  const out = [];
+  for (const l of texto.split('\n')) {
+    if (!l.trim()) continue;
+    try { out.push(JSON.parse(l)); } catch { /* linha incompleta de uma queda */ }
+  }
+  return out;
+}
+
+export async function listarDados(subpasta) {
+  try { return await fs.readdir(caminhoDados(subpasta)); } catch { return []; }
 }
 
 /** Backup completo de dados/ em backups/AAAA-MM-DD_HHMMSS/ (cópia recursiva). */
@@ -152,9 +208,12 @@ export async function backup(rotulo = 'auto') {
   const destino = path.join(BACKUPS, `${carimbo}_${rotulo.replace(/[^a-z0-9-]/gi, '')}`);
   await fs.mkdir(destino, { recursive: true });
   if (fss.existsSync(DADOS)) {
+    // Os arquivos brutos dos materiais (PDF, áudio…) não entram no backup diário: são
+    // grandes e não mudam. Texto extraído, resumos, aulas e todos os JSON entram.
+    const brutos = /[\\/]materiais[\\/]mat-[^\\/]+[\\/]arquivos([\\/]|$)/;
     await fs.cp(DADOS, destino, {
       recursive: true,
-      filter: (src) => !src.endsWith('.tmp'),
+      filter: (src) => !src.endsWith('.tmp') && !src.endsWith('.bak') && !brutos.test(src),
     });
   }
   await podarBackups(20);
@@ -171,6 +230,18 @@ async function podarBackups(manter) {
       await fs.rm(path.join(BACKUPS, velho), { recursive: true, force: true });
     }
   } catch { /* sem backups ainda */ }
+}
+
+/** Backup automático uma vez por dia (chamado ao iniciar e de hora em hora). */
+export async function backupDiarioSeNecessario() {
+  const marca = path.join(DADOS, '.ultimo-backup');
+  const hoje = new Date().toISOString().slice(0, 10);
+  let ultimo = '';
+  try { ultimo = (await fs.readFile(marca, 'utf8')).trim(); } catch { /* nunca */ }
+  if (ultimo === hoje || !fss.existsSync(path.join(DADOS, 'perfil.json'))) return null;
+  const destino = await backup('auto');
+  await fs.writeFile(marca, hoje);
+  return destino;
 }
 
 /** Remove .tmp órfãos deixados por uma queda no meio da escrita. */

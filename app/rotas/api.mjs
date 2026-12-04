@@ -313,7 +313,9 @@ r('POST', '/api/reforco', async ({ req }) => {
 });
 r('POST', '/api/explicar', async ({ req }) => {
   const b = await lerJson(req);
-  return fila.enfileirar('explicar', { assunto: String(b.assunto || '').slice(0, 80), contexto: b.contexto ? JSON.parse(JSON.stringify(b.contexto).slice(0, 6000).replace(/[^}\]]*$/, '') || '{}') : null, pergunta: String(b.pergunta || '').slice(0, 1000) });
+  const ctx = b.contexto ? JSON.stringify(b.contexto) : null;
+  const contexto = !ctx ? null : ctx.length <= 6000 ? b.contexto : { resumo: ctx.slice(0, 6000) };
+  return fila.enfileirar('explicar', { assunto: String(b.assunto || '').slice(0, 80), contexto, pergunta: String(b.pergunta || '').slice(0, 1000) });
 });
 r('GET', '/api/analises', async () => analises());
 r('GET', '/api/erros', async () => ({ erros: await erros.listar(), resumo: await erros.resumo(), frageis: await erros.frageis(10) }));

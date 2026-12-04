@@ -8,6 +8,8 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
 - Construção completa entregue: servidor, interface (11 páginas), FSRS, curso B2–C2
   (221 aulas), 3 aulas iniciais, 400 cartões B2, fila com Claude, materiais, post-its,
   plano, evolução, testes (`npm test`).
+- Geração real conferida em 2026-12-04: aula b2-m01-a04 gerada pelo Claude em ~5 min,
+  validada e gravada (custo de tabela US$ 0,39). `npm test`: 49 de 49.
 - Próximo passo: a Josiane instalar o Tailscale (PC + iPhone) e criar `config.local.json`
   com o host `*.ts.net` exato (ver `docs/guia-de-utilizacao.md`).
 

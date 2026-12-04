@@ -1,0 +1,7 @@
+node_modules/
+dados/
+backups/
+logs/
+config.local.json
+.servidor.pid
+*.tmp

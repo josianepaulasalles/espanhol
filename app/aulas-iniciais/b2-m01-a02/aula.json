@@ -1,0 +1,529 @@
+{
+  "versao": 1,
+  "id": "b2-m01-a02",
+  "slug": "b2-m01-a02",
+  "modelo": "aula-completa",
+  "nivel": "B2",
+  "titulo": "Pluscuamperfecto e pretérito anterior: o passado do passado",
+  "resumo": "Usar o pretérito pluscuamperfecto para situar uma ação antes de outro momento passado e reconhecer o pretérito anterior em textos literários e formais.",
+  "geradoEm": "2026-12-04T11:42:15.000Z",
+  "origem": "construcao",
+  "entender": {
+    "intro": "Você já conta histórias com indefinido e imperfecto. Agora falta recuar mais um passo: a ação que já tinha acontecido antes de outro momento do passado. O português usa *tinha feito* (e o literário *fizera*); o espanhol usa *había hecho*, sempre com *haber*, nunca com *tener*.",
+    "secoes": [
+      {
+        "titulo": "Formação: imperfecto de haber + particípio",
+        "texto": "O **pretérito pluscuamperfecto** se forma com o imperfecto de *haber* e o particípio, que não varia. Os particípios irregulares são os mesmos do perfecto compuesto: *hecho, dicho, escrito, visto, puesto, vuelto, abierto, roto, muerto, resuelto, cubierto, descubierto*. E, em espanhol, nada se coloca entre *haber* e o particípio.",
+        "tabela": {
+          "cabecalho": ["Pessoa", "Haber", "Exemplo"],
+          "linhas": [
+            ["yo", "había", "había terminado"],
+            ["tú / vos", "habías", "habías dicho"],
+            ["él, ella, usted", "había", "había vuelto"],
+            ["nosotros, nosotras", "habíamos", "habíamos visto"],
+            ["vosotros, vosotras", "habíais", "habíais escrito"],
+            ["ellos, ellas, ustedes", "habían", "habían resuelto"]
+          ]
+        },
+        "exemplos": [
+          { "es": "Cuando la llamé, ya había resuelto el problema.", "pt": "Quando liguei para ela, ela já tinha resolvido o problema." }
+        ]
+      },
+      {
+        "titulo": "O passado do passado",
+        "texto": "Use o pluscuamperfecto para uma ação **concluída antes** de outro momento passado. A escolha muda o sentido: com o indefinido, as ações se sucedem; com o pluscuamperfecto, uma já estava concluída quando a outra aconteceu. Equivale ao nosso *tinha feito* ou *havia feito*.",
+        "tabela": {
+          "cabecalho": ["Frase", "O que aconteceu primeiro?"],
+          "linhas": [
+            ["Cuando llegué, la reunión empezó.", "Eu cheguei; depois a reunião começou."],
+            ["Cuando llegué, la reunión ya había empezado.", "A reunião começou; depois eu cheguei."]
+          ]
+        },
+        "exemplos": [
+          { "es": "Cuando abrí el correo, el cliente ya había cancelado el pedido.", "pt": "Quando abri o e-mail, o cliente já tinha cancelado o pedido." }
+        ]
+      },
+      {
+        "titulo": "Marcadores e contextos frequentes",
+        "texto": "O pluscuamperfecto aparece com *ya, todavía no, nunca antes, hasta entonces, para entonces* e em experiências contadas até um ponto do passado (*Nunca había visto...*). Também é o tempo do **discurso indireto** quando a fala original estava no perfecto ou no indefinido: «He terminado» → *Dijo que había terminado*.",
+        "exemplos": [
+          { "es": "Hasta entonces nunca había trabajado con un equipo internacional.", "pt": "Até então eu nunca tinha trabalhado com uma equipe internacional." },
+          { "es": "La auditora explicó que había encontrado varios errores en las cuentas.", "pt": "A auditora explicou que tinha encontrado vários erros nas contas." }
+        ]
+      },
+      {
+        "titulo": "Pretérito anterior: só para reconhecer",
+        "texto": "O **pretérito anterior** (*hube, hubiste, hubo, hubimos, hubisteis, hubieron* + particípio) indica uma ação imediatamente anterior a outra. Hoje só aparece em textos literários, históricos ou muito formais, depois de *apenas, en cuanto, tan pronto como, una vez que, después de que, cuando*. Você não precisa usá-lo, só reconhecê-lo: na língua atual, ele é substituído pelo indefinido ou pelo pluscuamperfecto.",
+        "tabela": {
+          "cabecalho": ["Texto literário", "Equivalente atual"],
+          "linhas": [
+            ["Apenas hubo terminado el discurso, salió de la sala.", "Apenas terminó el discurso, salió de la sala."],
+            ["En cuanto hubieron firmado, brindaron.", "En cuanto firmaron, brindaron."]
+          ]
+        },
+        "exemplos": [
+          { "es": "Tan pronto como hubo amanecido, los soldados levantaron el campamento.", "pt": "Assim que amanheceu, os soldados levantaram acampamento." }
+        ]
+      }
+    ],
+    "erros": [
+      { "nao": "Cuando llegué, el tren ya tenía salido.", "sim": "Cuando llegué, el tren ya había salido.", "porque": "O auxiliar dos tempos compostos é sempre *haber*. *Tener* + particípio só aparece com valor de resultado e com concordância (*Tengo escritas tres páginas*)." },
+      { "nao": "Ella había siempre trabajado en el sector público.", "sim": "Ella siempre había trabajado en el sector público.", "porque": "Em português dizemos *tinha sempre trabalhado*; em espanhol, *haber* e o particípio ficam juntos. O advérbio vai antes ou depois do bloco." },
+      { "nao": "Ya había lo leído cuando me lo recomendaron.", "sim": "Ya lo había leído cuando me lo recomendaron.", "porque": "O pronome átono vai antes do verbo conjugado (*había*), nunca entre *haber* e o particípio." },
+      { "nao": "Los técnicos habían abrido todas las cajas.", "sim": "Los técnicos habían abierto todas las cajas.", "porque": "*Abrir* tem particípio irregular (*abierto*), como *volver* (*vuelto*), *romper* (*roto*) e *poner* (*puesto*)." }
+    ],
+    "regra": "Use había + particípio para uma ação concluída antes de outro momento do passado; o pretérito anterior (hube + particípio) só aparece em textos literários ou formais, depois de apenas, en cuanto ou tan pronto como."
+  },
+  "ler": {
+    "titulo": "Tener razón antes de tiempo",
+    "texto": "En 2009, cuando Lucía Ferrer presentó su aplicación de reparto a domicilio en un foro de inversores de Valencia, nadie le prestó demasiada atención. La idea no era improvisada: ella misma la había esbozado tres años antes, mientras trabajaba de camarera para pagarse la carrera. Había estudiado el mercado, había hablado con decenas de restaurantes y había invertido todos sus ahorros en un prototipo.\n\nEl problema era otro. Por aquel entonces, pocos españoles habían comprado algo con el móvil, y la mayoría de los restaurantes nunca había trabajado con repartidores externos. Los inversores le dijeron que el proyecto era «interesante, pero prematuro».\n\nFerrer cerró la empresa en 2011. Años después, cuando las grandes plataformas internacionales desembarcaron en el país, un periodista le preguntó si se arrepentía. Ella respondió que no: para entonces ya había fundado otra compañía y había aprendido la lección más cara de su vida. «Tener razón antes de tiempo», dijo, «es casi lo mismo que equivocarse».",
+    "perguntas": [
+      { "pergunta": "¿Qué había hecho Lucía antes de presentar su aplicación en 2009?", "resposta": "Había esbozado la idea tres años antes, había estudiado el mercado, había hablado con decenas de restaurantes y había invertido sus ahorros en un prototipo." },
+      { "pergunta": "¿Por qué los inversores consideraron el proyecto «prematuro»?", "resposta": "Porque por aquel entonces pocos españoles habían comprado algo con el móvil y la mayoría de los restaurantes nunca había trabajado con repartidores externos." },
+      { "pergunta": "Cuando el periodista la entrevistó, ¿qué había pasado ya en su vida?", "resposta": "Ya había fundado otra compañía y había aprendido una lección muy cara: tener razón antes de tiempo es casi como equivocarse." }
+    ]
+  },
+  "verEmCena": {
+    "videos": [
+      {
+        "id": "2oAd8h14ibQ",
+        "titulo": "El PRETÉRITO PLUSCUAMPERFECTO en contexto - La historia de Margarita para #AprenderEspañol",
+        "canal": "Spanish with Vicente",
+        "urlOriginal": "https://www.youtube.com/watch?v=2oAd8h14ibQ",
+        "duracao": 585,
+        "inicio": 0,
+        "fim": 585,
+        "objetivo": "Vicente conta a história real de Margarita, uma funcionária pública com dor de estômago. Observe como ele passa do perfecto (*ha ido a cinco médicos*) ao pluscuamperfecto (*había probado de todo*) quando a narração se desloca para o passado.",
+        "verificadoEm": "2026-12-04",
+        "legendas": "es-auto",
+        "perguntas": [
+          { "pergunta": "¿Qué había hecho Margarita antes de ir a ver al doctor Alonso?", "resposta": "Había ido a cinco médicos diferentes, había probado dietas y suplementos, y le habían hecho radiografías, ecografías y una endoscopia." },
+          { "pergunta": "¿Qué le recomendó el doctor?", "resposta": "Que le sonriera a su jefe: que lo mirara a la cara y le dijera «Buenos días» con una sonrisa." },
+          { "pergunta": "¿Por qué le costaba tanto a Margarita sonreír a su jefe?", "resposta": "Porque su jefe le había amargado la vida y le había hecho imposible trabajar a gusto en la oficina." }
+        ]
+      }
+    ],
+    "semVideo": "O vídeo desta aula não está disponível agora. Releia o texto da seção Ler e sublinhe cada *había* + particípio: o que já tinha acontecido em cada caso?"
+  },
+  "praticar": {
+    "exercicios": [
+      {
+        "id": "b2-m01-a02-e01",
+        "tipo": "multipla",
+        "enunciado": "Escolha a forma que completa a frase.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "pergunta": "Cuando por fin encontré el archivo, mi compañero ya lo ___.",
+        "opcoes": ["borró", "había borrado", "ha borrado", "borraba"],
+        "correta": 1,
+        "explicacao": "O arquivo foi apagado antes de eu encontrá-lo, e *ya* reforça essa anterioridade: pluscuamperfecto, *había borrado*.",
+        "exemplo": "Cuando llegó la policía, los ladrones ya habían huido."
+      },
+      {
+        "id": "b2-m01-a02-e02",
+        "tipo": "conjugacao",
+        "enunciado": "Revisão da aula 1: conjugue o verbo no passado adequado.",
+        "assunto": "indefinido-imperfecto",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "frase": "Mientras ___ la presentación, recibí la noticia del despido.",
+        "verbo": "preparar",
+        "respostas": ["preparaba", "estaba preparando"],
+        "explicacao": "A ação em curso, interrompida por outra, vai no imperfecto (*preparaba*) ou em *estar* no imperfecto + gerúndio. A ação que interrompe vai no indefinido (*recibí*).",
+        "exemplo": "Mientras revisaba el correo, se cortó la conexión."
+      },
+      {
+        "id": "b2-m01-a02-e03",
+        "tipo": "lacuna",
+        "enunciado": "Complete com o pluscuamperfecto ou o indefinido.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "texto": "Los técnicos ___ (revisar) el sistema la semana anterior, pero el lunes el fallo ___ (volver) a aparecer.",
+        "respostas": [["habían revisado"], ["volvió"]],
+        "dica": "Qual ação aconteceu antes do ponto de referência (o lunes)?",
+        "explicacao": "A revisão é anterior ao novo erro, que é o ponto de referência no passado: *habían revisado*. O reaparecimento é um fato pontual que faz a história avançar: *volvió*.",
+        "exemplo": "Habíamos cambiado la contraseña dos días antes, pero alguien entró en la cuenta igualmente."
+      },
+      {
+        "id": "b2-m01-a02-e04",
+        "tipo": "corrigir-erro",
+        "enunciado": "Corrija a frase.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "frase": "La directora había siempre defendido el teletrabajo.",
+        "respostas": [
+          "La directora siempre había defendido el teletrabajo.",
+          "La directora había defendido siempre el teletrabajo."
+        ],
+        "explicacao": "Em espanhol, nada entra entre *haber* e o particípio. O advérbio *siempre* vai antes de *había* ou depois de *defendido*.",
+        "exemplo": "Mi padre siempre había querido vivir junto al mar."
+      },
+      {
+        "id": "b2-m01-a02-e05",
+        "tipo": "associar",
+        "enunciado": "Associe cada infinitivo ao seu particípio.",
+        "assunto": "participios-irregulares",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "pares": [
+          ["hacer", "hecho"],
+          ["decir", "dicho"],
+          ["volver", "vuelto"],
+          ["romper", "roto"],
+          ["poner", "puesto"],
+          ["resolver", "resuelto"]
+        ],
+        "explicacao": "Esses verbos têm particípio irregular, que se mantém em todos os tempos compostos: *he hecho, había hecho, habré hecho*.",
+        "exemplo": "Cuando volví, alguien había roto la ventana y había puesto una nota en la puerta."
+      },
+      {
+        "id": "b2-m01-a02-e06",
+        "tipo": "selecao",
+        "enunciado": "Marque as frases que usam o pretérito anterior.",
+        "assunto": "preterito-anterior",
+        "competencia": "leitura",
+        "nivel": "B2",
+        "pergunta": "¿En qué frases aparece el pretérito anterior?",
+        "opcoes": [
+          "Apenas hubo terminado la sesión, el ministro abandonó la sala.",
+          "Cuando hubo silencio, la presidenta empezó a hablar.",
+          "Tan pronto como hubimos cenado, salimos a pasear.",
+          "Aquel año hubo muchas protestas en la capital."
+        ],
+        "corretas": [0, 2],
+        "explicacao": "O pretérito anterior é *hube, hubo, hubimos...* + particípio (*hubo terminado, hubimos cenado*). Na segunda e na quarta frases, *hubo* é o verbo *haber* impessoal no indefinido (*houve*), sem particípio.",
+        "exemplo": "En cuanto hubo firmado el acuerdo, convocó a la prensa."
+      },
+      {
+        "id": "b2-m01-a02-e07",
+        "tipo": "vf",
+        "enunciado": "Revisão da aula 1: verdadeiro ou falso?",
+        "assunto": "perfecto-espana-america",
+        "competencia": "pragmatica",
+        "nivel": "B2",
+        "afirmacao": "Na Espanha, «Esta mañana he hablado con el cliente» é o uso mais comum; em grande parte da América, se diria «Esta mañana hablé con el cliente».",
+        "correta": true,
+        "explicacao": "Para o que aconteceu hoje, a norma peninsular prefere o perfecto compuesto e a maior parte da América usa o indefinido. As duas formas são corretas.",
+        "exemplo": "Esta tarde he terminado el informe (España). / Esta tarde terminé el informe (México)."
+      },
+      {
+        "id": "b2-m01-a02-e08",
+        "tipo": "ordenar",
+        "enunciado": "Ordene as partes para formar a frase.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "itens": ["Cuando", "llegamos", "al aeropuerto,", "el vuelo", "ya", "había", "despegado."],
+        "explicacao": "A oração com *cuando* no indefinido marca o momento de referência; a principal vai no pluscuamperfecto. *Ya* fica antes de *había*, e *había despegado* não se separa.",
+        "exemplo": "Cuando entré en la sala, la presentación ya había terminado."
+      },
+      {
+        "id": "b2-m01-a02-e09",
+        "tipo": "transformacao",
+        "enunciado": "Una as duas frases conforme a instrução.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "frase": "Primero el equipo terminó el informe. Después llegó la auditora.",
+        "instrucao": "Escreva uma só frase começando por «Cuando llegó la auditora,» e use o pluscuamperfecto.",
+        "respostas": [
+          "Cuando llegó la auditora, el equipo ya había terminado el informe.",
+          "Cuando llegó la auditora, el equipo había terminado el informe.",
+          "Cuando llegó la auditora, el equipo ya había acabado el informe.",
+          "Cuando llegó la auditora, el informe ya lo había terminado el equipo."
+        ],
+        "explicacao": "A chegada da auditora é o ponto de referência no passado (indefinido); o término do informe é anterior a ele (pluscuamperfecto). *Ya* deixa a anterioridade ainda mais clara.",
+        "exemplo": "Cuando abrieron las puertas, la gente ya había formado una cola enorme."
+      },
+      {
+        "id": "b2-m01-a02-e10",
+        "tipo": "traducao",
+        "enunciado": "Traduza para o espanhol.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "gramatica",
+        "nivel": "B2",
+        "frase": "Eu nunca tinha trabalhado com uma equipe tão diversa.",
+        "respostas": [
+          "Nunca había trabajado con un equipo tan diverso.",
+          "Yo nunca había trabajado con un equipo tan diverso.",
+          "Nunca había trabajado en un equipo tan diverso.",
+          "Yo nunca había trabajado en un equipo tan diverso.",
+          "No había trabajado nunca con un equipo tan diverso.",
+          "No había trabajado nunca en un equipo tan diverso.",
+          "Jamás había trabajado con un equipo tan diverso.",
+          "Nunca antes había trabajado con un equipo tan diverso.",
+          "Nunca había trabajado con un equipo tan variado."
+        ],
+        "explicacao": "*Tinha trabalhado* = *había trabajado* (auxiliar *haber*). *Equipe* é *equipo* (masculino), por isso *tan diverso*.",
+        "exemplo": "Hasta ese viaje, nunca había visto el mar."
+      },
+      {
+        "id": "b2-m01-a02-e11",
+        "tipo": "aberta",
+        "enunciado": "Produção escrita.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "escrita",
+        "nivel": "B2",
+        "pergunta": "Conte, em 80 a 120 palavras, uma situação profissional em que, ao chegar, você descobriu que algo já tinha acontecido (uma decisão, um erro, uma mudança). Use pelo menos três verbos no pluscuamperfecto e combine-os com o indefinido e o imperfecto.",
+        "criterios": [
+          "Usa pelo menos três formas corretas do pluscuamperfecto",
+          "Distingue a ação anterior (pluscuamperfecto) da sequência narrativa (indefinido)",
+          "Usa o imperfecto para descrever o cenário",
+          "Texto coerente, com marcadores como ya, todavía no, hasta entonces"
+        ],
+        "respostaModelo": "El primer día después de las vacaciones llegué a la oficina temprano, pero algo no encajaba. Mi mesa estaba vacía y mi ordenador había desaparecido. Le pregunté a una compañera y me explicó que, durante mi ausencia, la empresa había reorganizado los departamentos y me habían trasladado al tercer piso. Nadie me había avisado. Subí, un poco molesta, y descubrí que mis nuevos compañeros me habían preparado una pequeña bienvenida. Hasta entonces nunca había trabajado tan cerca del equipo de diseño, y al final el cambio me encantó.",
+        "palavrasMin": 80,
+        "explicacao": "O pluscuamperfecto marca o que já tinha acontecido quando a narradora chegou (*había desaparecido, había reorganizado, me habían trasladado*); o indefinido conta a sequência (*llegué, pregunté, subí*); o imperfecto descreve (*estaba vacía*).",
+        "exemplo": "Cuando entré en la reunión, ya habían tomado la decisión sin mí."
+      },
+      {
+        "id": "b2-m01-a02-e12",
+        "tipo": "aberta",
+        "enunciado": "Reconte em discurso indireto.",
+        "assunto": "pluscuamperfecto",
+        "competencia": "escrita",
+        "nivel": "B2",
+        "pergunta": "Ontem seu colega disse: «Hemos cambiado de proveedor. El primer mes fue un caos, los clientes se quejaron mucho y todavía no hemos recuperado todos los datos.» Reconte o que ele disse em discurso indireto, começando por «Mi compañero me contó que...».",
+        "criterios": [
+          "Transforma o perfecto compuesto (hemos cambiado, no hemos recuperado) em pluscuamperfecto",
+          "Passa o indefinido (fue, se quejaron) ao pluscuamperfecto ou o mantém, opção também aceita",
+          "Ajusta pessoas e pronomes (hemos → habían)",
+          "Introduz cada informação com que, de forma coesa"
+        ],
+        "respostaModelo": "Mi compañero me contó que habían cambiado de proveedor, que el primer mes había sido un caos, que los clientes se habían quejado mucho y que todavía no habían recuperado todos los datos.",
+        "palavrasMin": 25,
+        "explicacao": "Com o verbo introdutor no passado (*me contó*), o perfecto compuesto passa a pluscuamperfecto. O indefinido pode passar a pluscuamperfecto ou ficar no indefinido (*el primer mes fue un caos*), porque a ordem dos fatos continua clara.",
+        "exemplo": "La directora nos dijo que había leído nuestro informe y que le había gustado."
+      }
+    ]
+  },
+  "guardar": {
+    "postit": {
+      "titulo": "Había + particípio: o passado do passado",
+      "regra": "Use había + particípio para uma ação concluída antes de outro momento do passado.",
+      "explicacao": "Escolha o pluscuamperfecto quando uma ação já estava concluída no momento passado de que você fala. Haber e particípio ficam sempre juntos. O pretérito anterior (hubo + particípio) é só para reconhecer em textos literários: hoje se diz com o indefinido.",
+      "exemplos": [
+        "Cuando llegué, la reunión ya había empezado.",
+        "Nunca había visto una crisis así.",
+        "Dijo que había terminado el informe.",
+        "Apenas hubo terminado, salió. = Apenas terminó, salió."
+      ],
+      "cuidado": "Nada de tenía salido nem había siempre dicho: o auxiliar é haber e o bloco não se separa (siempre había dicho, ya lo había leído).",
+      "palavrasChave": ["había + particípio", "ya", "nunca antes", "para entonces", "discurso indireto", "hubo + particípio"],
+      "assunto": "pluscuamperfecto",
+      "nivel": "B2"
+    },
+    "cartoes": [
+      {
+        "palavra": "esbozar",
+        "sentido": "fazer o primeiro rascunho de uma ideia ou plano",
+        "significadoPt": "esboçar, rascunhar",
+        "definicaoEs": "Hacer el primer diseño o el plan general de algo, sin entrar en detalles.",
+        "classe": "verbo",
+        "genero": null,
+        "plural": null,
+        "exemplo": "Esbozó la idea del proyecto en una servilleta.",
+        "exemploPt": "Esboçou a ideia do projeto num guardanapo.",
+        "lacuna": "Antes de la reunión, ___ un plan de trabajo de dos páginas.",
+        "respostaLacuna": "esbocé",
+        "sinonimos": ["bosquejar", "perfilar"],
+        "antonimos": [],
+        "colocacoes": ["esbozar una idea", "esbozar un plan"],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Esquecer a troca de z por c antes de e: *esbocé*, não *esbozé*."],
+        "nivel": "B2",
+        "tags": ["trabalho"]
+      },
+      {
+        "palavra": "pagarse la carrera",
+        "sentido": "custear os próprios estudos universitários",
+        "significadoPt": "pagar a própria faculdade",
+        "definicaoEs": "Costearse uno mismo los estudios universitarios.",
+        "classe": "locucao-verbal",
+        "genero": null,
+        "plural": null,
+        "exemplo": "Trabajaba de camarera para pagarse la carrera.",
+        "exemploPt": "Trabalhava como garçonete para pagar a faculdade.",
+        "lacuna": "Muchos estudiantes trabajan los fines de semana para ___.",
+        "respostaLacuna": "pagarse la carrera",
+        "sinonimos": ["costearse los estudios"],
+        "antonimos": [],
+        "colocacoes": ["estudiar una carrera", "terminar la carrera"],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": true,
+        "notaFalsoCognato": "*Carrera* também significa curso superior (*estudiar una carrera* = fazer faculdade), sentido que *carreira* não tem em português.",
+        "errosComuns": ["Entender *carrera* só como 'carreira profissional'."],
+        "nivel": "B2",
+        "tags": ["educacao", "falso-cognato"]
+      },
+      {
+        "palavra": "por aquel entonces",
+        "sentido": "naquela época (período amplo do passado)",
+        "significadoPt": "naquela época, naquele tempo",
+        "definicaoEs": "En aquella época, en el tiempo del que se está hablando.",
+        "classe": "expressao",
+        "genero": null,
+        "plural": null,
+        "exemplo": "Por aquel entonces, pocas personas compraban por internet.",
+        "exemploPt": "Naquela época, poucas pessoas compravam pela internet.",
+        "lacuna": "___, la oficina estaba en el centro de la ciudad.",
+        "respostaLacuna": "Por aquel entonces",
+        "sinonimos": ["en aquella época", "en aquel momento"],
+        "antonimos": ["hoy en día"],
+        "colocacoes": [],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Confundir com *para entonces* (àquela altura, até aquele momento)."],
+        "nivel": "B2",
+        "tags": ["expressao", "conector"]
+      },
+      {
+        "palavra": "para entonces",
+        "sentido": "até aquele momento, àquela altura",
+        "significadoPt": "àquela altura, até então",
+        "definicaoEs": "Antes de un momento determinado, o en ese mismo momento.",
+        "classe": "expressao",
+        "genero": null,
+        "plural": null,
+        "exemplo": "Para entonces, ya había fundado otra empresa.",
+        "exemploPt": "Àquela altura, ela já tinha fundado outra empresa.",
+        "lacuna": "Llegué a las diez, pero ___ el tren ya había salido.",
+        "respostaLacuna": "para entonces",
+        "sinonimos": ["a esas alturas"],
+        "antonimos": [],
+        "colocacoes": ["para entonces ya + pluscuamperfecto"],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Confundir com *por aquel entonces* (naquela época, período amplo)."],
+        "nivel": "B2",
+        "tags": ["expressao", "conector"]
+      },
+      {
+        "palavra": "reparto a domicilio",
+        "sentido": "serviço de entrega na casa do cliente",
+        "significadoPt": "entrega em domicílio, delivery",
+        "definicaoEs": "Servicio que lleva productos, sobre todo comida, a casa del cliente.",
+        "classe": "colocacao",
+        "genero": "m",
+        "plural": null,
+        "exemplo": "El reparto a domicilio creció mucho durante la pandemia.",
+        "exemploPt": "A entrega em domicílio cresceu muito durante a pandemia.",
+        "lacuna": "Este restaurante no tiene servicio de ___; solo se puede comer allí.",
+        "respostaLacuna": "reparto a domicilio",
+        "sinonimos": ["entrega a domicilio", "delivery"],
+        "antonimos": [],
+        "colocacoes": ["empresa de reparto a domicilio", "servicio de reparto a domicilio"],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Dizer *entrega en domicilio*; o usual é *a domicilio*."],
+        "nivel": "B2",
+        "tags": ["economia", "cotidiano"]
+      },
+      {
+        "palavra": "repartidor",
+        "sentido": "pessoa que entrega encomendas ou comida",
+        "significadoPt": "entregador",
+        "definicaoEs": "Persona que se dedica a llevar mercancías o pedidos a sus destinatarios.",
+        "classe": "substantivo",
+        "genero": "m",
+        "plural": "repartidores",
+        "exemplo": "El repartidor dejó el paquete en la portería.",
+        "exemploPt": "O entregador deixou o pacote na portaria.",
+        "lacuna": "Los ___ de las plataformas reclaman mejores condiciones laborales.",
+        "respostaLacuna": "repartidores",
+        "sinonimos": ["mensajero"],
+        "antonimos": [],
+        "colocacoes": ["repartidor de comida", "repartidor en bicicleta"],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Dizer *entregador*, forma pouco usada em espanhol."],
+        "nivel": "B2",
+        "tags": ["trabalho"]
+      },
+      {
+        "palavra": "desembarcar",
+        "sentido": "chegar a um novo mercado ou país (empresa, marca)",
+        "significadoPt": "chegar (a um mercado), desembarcar",
+        "definicaoEs": "Llegar una empresa, una marca o un producto a un nuevo mercado para instalarse en él.",
+        "classe": "verbo",
+        "genero": null,
+        "plural": null,
+        "exemplo": "La plataforma desembarcó en el país en 2015.",
+        "exemploPt": "A plataforma chegou ao país em 2015.",
+        "lacuna": "Varias cadenas extranjeras ___ en la ciudad el año pasado.",
+        "respostaLacuna": "desembarcaron",
+        "sinonimos": ["llegar", "instalarse"],
+        "antonimos": ["retirarse"],
+        "colocacoes": ["desembarcar en un mercado", "desembarcar en España"],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Usar a preposição *a*: em espanhol se desembarca *en* um país ou mercado."],
+        "nivel": "B2",
+        "tags": ["economia", "midia"]
+      },
+      {
+        "palavra": "amargarle la vida a alguien",
+        "sentido": "causar desgostos e preocupações constantes a alguém",
+        "significadoPt": "infernizar a vida de alguém",
+        "definicaoEs": "Hacer que alguien viva con disgustos y preocupaciones constantes.",
+        "classe": "locucao-verbal",
+        "genero": null,
+        "plural": null,
+        "exemplo": "Su jefe le había amargado la vida durante años.",
+        "exemploPt": "O chefe tinha infernizado a vida dela durante anos.",
+        "lacuna": "Ese vecino tan ruidoso nos está ___ la vida.",
+        "respostaLacuna": "amargando",
+        "sinonimos": ["hacerle la vida imposible a alguien"],
+        "antonimos": ["alegrarle la vida a alguien"],
+        "colocacoes": ["amargarse la vida", "amargarle el día a alguien"],
+        "registro": "coloquial",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Esquecer o pronome de objeto indireto: *le amargó la vida*."],
+        "nivel": "B2",
+        "tags": ["emocoes", "trabalho"]
+      },
+      {
+        "palavra": "arrepentirse de",
+        "sentido": "lamentar algo que se fez ou deixou de fazer",
+        "significadoPt": "arrepender-se de",
+        "definicaoEs": "Sentir pesar por haber hecho o dejado de hacer algo.",
+        "classe": "verbo",
+        "genero": null,
+        "plural": null,
+        "exemplo": "No se arrepiente de haber cerrado la empresa.",
+        "exemploPt": "Ela não se arrepende de ter fechado a empresa.",
+        "lacuna": "Nunca me he ___ de haber cambiado de profesión.",
+        "respostaLacuna": "arrepentido",
+        "sinonimos": ["lamentar"],
+        "antonimos": [],
+        "colocacoes": ["arrepentirse de una decisión", "no arrepentirse de nada"],
+        "registro": "neutro",
+        "variante": "general",
+        "falsoCognato": false,
+        "notaFalsoCognato": null,
+        "errosComuns": ["Esquecer que é pronominal e irregular: *me arrepiento*, *se arrepintió*."],
+        "nivel": "B2",
+        "tags": ["emocoes"]
+      }
+    ]
+  }
+}

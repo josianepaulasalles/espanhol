@@ -45,7 +45,7 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
   `grid-template-columns: minmax(0, 1fr)`.
 - Cancelamento da fila: conferir `signal.aborted` antes de chamar o executor (corrida).
 - Editar código por script (node -e / sed / heredoc com template literal) come as barras
-  invertidas de expressões regulares (`d` virou `d` duas vezes). Para regex, use a
+  invertidas de expressões regulares (`\d` virou `d` duas vezes). Para regex, use a
   ferramenta de edição direta e confira com um teste.
 - O WMI desta máquina está com defeito ("Classe inválida"): `tasklist`, `taskkill` e
   `Get-CimInstance` falham. `Parar-Espanhol.ps1` cai para `Stop-Process` e confere a porta;

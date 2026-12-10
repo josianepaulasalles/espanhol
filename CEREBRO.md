@@ -28,6 +28,9 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
   errado = Não lembrei) e mostra só "Continuar"; reconhecimento e áudio não têm campo de
   digitação (autoavaliação com 4 botões). Pedido da Josiane, 2026-12-04.
 - Cota do plano esgotada é erro do tipo `cota`: a fila pausa 30 min sem gastar tentativa.
+- Aula abre curta: "Em 1 minuto" (regra + 2 exemplos + 1 erro) e explicação uma seção por
+  vez. Cada aula tem vídeo de explicação + vídeo de "vida real" com nativos (`tipo`).
+  Fila mantém 6 aulas prontas à frente; limite padrão 6/dia. Pedidos da Josiane, 2026-12-10.
 
 ## Armadilhas
 

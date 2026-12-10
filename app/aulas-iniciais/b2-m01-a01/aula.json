@@ -15,68 +15,156 @@
         "titulo": "Indefinido: fato concluído num tempo encerrado",
         "texto": "O **pretérito indefinido** (ou *perfecto simple*) apresenta a ação como concluída dentro de um período que também já terminou: *ayer, anoche, el lunes pasado, en 2019, hace tres meses, aquel día*. É o tempo que faz a narrativa avançar, uma ação depois da outra. Corresponde ao nosso pretérito perfeito: *fiz, fui, disse*.",
         "exemplos": [
-          { "es": "La empresa cerró el ejercicio con pérdidas en 2023.", "pt": "A empresa fechou o exercício com prejuízo em 2023." },
-          { "es": "Hace tres meses cambié de equipo y me mudé a Valencia.", "pt": "Há três meses mudei de equipe e me mudei para Valência." }
+          {
+            "es": "La empresa cerró el ejercicio con pérdidas en 2023.",
+            "pt": "A empresa fechou o exercício com prejuízo em 2023."
+          },
+          {
+            "es": "Hace tres meses cambié de equipo y me mudé a Valencia.",
+            "pt": "Há três meses mudei de equipe e me mudei para Valência."
+          }
         ]
       },
       {
         "titulo": "Perfecto compuesto: o passado que ainda toca o presente",
         "texto": "O **pretérito perfecto compuesto** (*he trabajado*) liga a ação ao momento atual. Usa-se com períodos não encerrados (*hoy, esta semana, este año, últimamente*) e para experiências de vida (*alguna vez, nunca, todavía no, ya*). Atenção: o *tenho trabalhado* do português indica repetição até agora e não equivale a *he trabajado*. E o auxiliar é sempre **haber**, nunca *tener*.",
         "tabela": {
-          "cabecalho": ["Indefinido (tempo encerrado)", "Perfecto compuesto (tempo aberto ou experiência)"],
+          "cabecalho": [
+            "Indefinido (tempo encerrado)",
+            "Perfecto compuesto (tempo aberto ou experiência)"
+          ],
           "linhas": [
-            ["ayer, anoche", "hoy, esta mañana"],
-            ["la semana pasada", "esta semana"],
-            ["el año pasado, en 2020", "este año, este mes"],
-            ["hace dos días", "últimamente, hasta ahora"],
-            ["aquel verano", "alguna vez, nunca, todavía no, ya"]
+            [
+              "ayer, anoche",
+              "hoy, esta mañana"
+            ],
+            [
+              "la semana pasada",
+              "esta semana"
+            ],
+            [
+              "el año pasado, en 2020",
+              "este año, este mes"
+            ],
+            [
+              "hace dos días",
+              "últimamente, hasta ahora"
+            ],
+            [
+              "aquel verano",
+              "alguna vez, nunca, todavía no, ya"
+            ]
           ]
         },
         "exemplos": [
-          { "es": "¿Has trabajado alguna vez con clientes internacionales?", "pt": "Você já trabalhou alguma vez com clientes internacionais?" },
-          { "es": "Este trimestre hemos superado los objetivos de ventas.", "pt": "Neste trimestre superamos as metas de vendas." }
+          {
+            "es": "¿Has trabajado alguna vez con clientes internacionales?",
+            "pt": "Você já trabalhou alguma vez com clientes internacionais?"
+          },
+          {
+            "es": "Este trimestre hemos superado los objetivos de ventas.",
+            "pt": "Neste trimestre superamos as metas de vendas."
+          }
         ]
       },
       {
         "titulo": "Imperfecto: cenário, hábito e ação em curso",
         "texto": "O **imperfecto** não fecha a ação. Ele descreve o pano de fundo (hora, clima, aparência, estados), os hábitos do passado (*antes, de pequeña, siempre, todos los días*) e as ações em andamento interrompidas por outra no indefinido. Pense no imperfecto como o cenário e no indefinido como o que acontece em cena.",
         "exemplos": [
-          { "es": "Eran las once y la sala estaba llena cuando empezó la conferencia.", "pt": "Eram onze horas e a sala estava cheia quando a conferência começou." },
-          { "es": "Antes trabajábamos en la oficina cinco días a la semana; ahora vamos dos.", "pt": "Antes trabalhávamos no escritório cinco dias por semana; agora vamos dois." }
+          {
+            "es": "Eran las once y la sala estaba llena cuando empezó la conferencia.",
+            "pt": "Eram onze horas e a sala estava cheia quando a conferência começou."
+          },
+          {
+            "es": "Antes trabajábamos en la oficina cinco días a la semana; ahora vamos dos.",
+            "pt": "Antes trabalhávamos no escritório cinco dias por semana; agora vamos dois."
+          }
         ]
       },
       {
         "titulo": "Verbos que mudam de sentido",
         "texto": "Alguns verbos mudam de significado conforme o passado escolhido. No indefinido, marcam um momento de mudança ou uma ação realizada; no imperfecto, um estado ou uma intenção que já existia.",
         "tabela": {
-          "cabecalho": ["Verbo", "Indefinido", "Imperfecto"],
+          "cabecalho": [
+            "Verbo",
+            "Indefinido",
+            "Imperfecto"
+          ],
           "linhas": [
-            ["conocer", "conocí = conheci (pela primeira vez)", "conocía = já conhecia"],
-            ["saber", "supe = fiquei sabendo", "sabía = sabia"],
-            ["querer", "quise = tentei", "quería = tinha vontade, pretendia"],
-            ["no querer", "no quise = me recusei", "no quería = não tinha vontade"],
-            ["tener que", "tuve que = tive que (e fiz)", "tenía que = devia (talvez não tenha feito)"]
+            [
+              "conocer",
+              "conocí = conheci (pela primeira vez)",
+              "conocía = já conhecia"
+            ],
+            [
+              "saber",
+              "supe = fiquei sabendo",
+              "sabía = sabia"
+            ],
+            [
+              "querer",
+              "quise = tentei",
+              "quería = tinha vontade, pretendia"
+            ],
+            [
+              "no querer",
+              "no quise = me recusei",
+              "no quería = não tinha vontade"
+            ],
+            [
+              "tener que",
+              "tuve que = tive que (e fiz)",
+              "tenía que = devia (talvez não tenha feito)"
+            ]
           ]
         },
         "exemplos": [
-          { "es": "Supe lo del despido por un compañero.", "pt": "Fiquei sabendo da demissão por um colega." },
-          { "es": "Conocía a la nueva directora porque habíamos estudiado juntas.", "pt": "Eu já conhecia a nova diretora porque tínhamos estudado juntas." }
+          {
+            "es": "Supe lo del despido por un compañero.",
+            "pt": "Fiquei sabendo da demissão por um colega."
+          },
+          {
+            "es": "Conocía a la nueva directora porque habíamos estudiado juntas.",
+            "pt": "Eu já conhecia a nova diretora porque tínhamos estudado juntas."
+          }
         ]
       },
       {
         "titulo": "Espanha × América: o mesmo fato, dois tempos",
         "texto": "Na maior parte da Espanha, o que aconteceu *hoy* ou *esta semana* vai no perfecto compuesto. Na maior parte da América (México, Argentina, Colômbia, Chile...) e também nas Canárias e no noroeste da Espanha, o indefinido ocupa esse espaço. Na América, o perfecto compuesto costuma sugerir que a situação continua aberta: *Todavía no ha llegado* (ainda pode chegar). As duas normas são corretas; o importante é ser coerente.",
         "exemplos": [
-          { "es": "Hoy he tenido tres reuniones.", "pt": "Hoje tive três reuniões. (uso peninsular)" },
-          { "es": "Hoy tuve tres reuniones.", "pt": "Hoje tive três reuniões. (uso americano)" }
+          {
+            "es": "Hoy he tenido tres reuniones.",
+            "pt": "Hoje tive três reuniões. (uso peninsular)"
+          },
+          {
+            "es": "Hoy tuve tres reuniones.",
+            "pt": "Hoje tive três reuniões. (uso americano)"
+          }
         ]
       }
     ],
     "erros": [
-      { "nao": "Ayer he terminado el informe.", "sim": "Ayer terminé el informe.", "porque": "*Ayer* é um tempo encerrado: pede indefinido tanto na Espanha quanto na América." },
-      { "nao": "Últimamente tengo trabajado mucho.", "sim": "Últimamente he trabajado mucho.", "porque": "Em espanhol, *tener* + particípio não forma tempo composto; o auxiliar é *haber*. Para a ideia de repetição do *tenho trabalhado*, também serve *he estado trabajando* ou *llevo semanas trabajando mucho*." },
-      { "nao": "Cuando era niña, fui a casa de mi abuela todos los domingos.", "sim": "Cuando era niña, iba a casa de mi abuela todos los domingos.", "porque": "Hábito repetido no passado, sem limite definido, vai no imperfecto." },
-      { "nao": "Ayer conocía a mi nueva jefa en la reunión.", "sim": "Ayer conocí a mi nueva jefa en la reunión.", "porque": "Conhecer alguém pela primeira vez é um fato pontual: *conocí*. *Conocía* significa que você já a conhecia." }
+      {
+        "nao": "Ayer he terminado el informe.",
+        "sim": "Ayer terminé el informe.",
+        "porque": "*Ayer* é um tempo encerrado: pede indefinido tanto na Espanha quanto na América."
+      },
+      {
+        "nao": "Últimamente tengo trabajado mucho.",
+        "sim": "Últimamente he trabajado mucho.",
+        "porque": "Em espanhol, *tener* + particípio não forma tempo composto; o auxiliar é *haber*. Para a ideia de repetição do *tenho trabalhado*, também serve *he estado trabajando* ou *llevo semanas trabajando mucho*."
+      },
+      {
+        "nao": "Cuando era niña, fui a casa de mi abuela todos los domingos.",
+        "sim": "Cuando era niña, iba a casa de mi abuela todos los domingos.",
+        "porque": "Hábito repetido no passado, sem limite definido, vai no imperfecto."
+      },
+      {
+        "nao": "Ayer conocía a mi nueva jefa en la reunión.",
+        "sim": "Ayer conocí a mi nueva jefa en la reunión.",
+        "porque": "Conhecer alguém pela primeira vez é um fato pontual: *conocí*. *Conocía* significa que você já a conhecia."
+      }
     ],
     "regra": "Use o indefinido para fatos concluídos em tempo encerrado, o perfecto compuesto para o passado ligado ao presente (tempo não encerrado ou experiência) e o imperfecto para cenário, hábito e ação em curso."
   },
@@ -84,13 +172,49 @@
     "titulo": "El día que se cayó el sistema",
     "texto": "Llevo doce años en el departamento de atención al cliente de una aseguradora y he vivido de todo, pero nada como lo que pasó el martes pasado. Eran las nueve y media, la oficina estaba tranquila y casi todos tomábamos el primer café cuando, de repente, se apagaron todas las pantallas. Al principio nadie se preocupó: pensábamos que era un corte de luz. Sin embargo, a los diez minutos llegó un correo del director técnico: un ataque informático había bloqueado los servidores.\n\nAquel día trabajamos con papel y bolígrafo, como hacían nuestros padres. Atendimos más de doscientas llamadas y anotamos cada caso a mano. Lo curioso es que los clientes, que normalmente se quejaban de las esperas, se mostraron muy comprensivos.\n\nEsta semana hemos recuperado casi todos los datos y la empresa ha contratado a una consultora de ciberseguridad. Yo, por mi parte, he aprendido algo: antes creía que la tecnología lo resolvía todo; ahora sé que lo importante es tener un plan B. ¿Y tú? ¿Alguna vez has tenido que trabajar sin conexión?",
     "perguntas": [
-      { "pergunta": "¿Por qué el narrador dice «se apagaron» y no «se apagaban»?", "resposta": "Porque es una acción puntual y terminada que interrumpe la escena. El imperfecto (estaba, tomábamos) describe el fondo; el indefinido presenta lo que ocurrió." },
-      { "pergunta": "¿Qué tiempo verbal usa el narrador para hablar de «esta semana» y por qué?", "resposta": "El pretérito perfecto compuesto (hemos recuperado, ha contratado), porque la semana todavía no ha terminado y el hecho está ligado al presente. Es el uso peninsular; en gran parte de América se diría «recuperamos» y «contrató»." },
-      { "pergunta": "¿Qué cambio de opinión expresa el narrador al final?", "resposta": "Antes creía que la tecnología lo resolvía todo (imperfecto: una creencia que duraba en el pasado); ahora sabe que lo importante es tener un plan B." }
+      {
+        "pergunta": "¿Por qué el narrador dice «se apagaron» y no «se apagaban»?",
+        "resposta": "Porque es una acción puntual y terminada que interrumpe la escena. El imperfecto (estaba, tomábamos) describe el fondo; el indefinido presenta lo que ocurrió."
+      },
+      {
+        "pergunta": "¿Qué tiempo verbal usa el narrador para hablar de «esta semana» y por qué?",
+        "resposta": "El pretérito perfecto compuesto (hemos recuperado, ha contratado), porque la semana todavía no ha terminado y el hecho está ligado al presente. Es el uso peninsular; en gran parte de América se diría «recuperamos» y «contrató»."
+      },
+      {
+        "pergunta": "¿Qué cambio de opinión expresa el narrador al final?",
+        "resposta": "Antes creía que la tecnología lo resolvía todo (imperfecto: una creencia que duraba en el pasado); ahora sabe que lo importante es tener un plan B."
+      }
     ]
   },
   "verEmCena": {
     "videos": [
+      {
+        "id": "EIJSaRvqCVs",
+        "titulo": "14 Minute Spanish Conversation to Practise Imperfect Tense",
+        "canal": "Easy Spanish",
+        "urlOriginal": "https://www.youtube.com/watch?v=EIJSaRvqCVs",
+        "duracao": 879,
+        "inicio": 0,
+        "fim": 879,
+        "objetivo": "Dois amigos espanhóis olham fotos antigas e contam como eram na infância. Repare como o imperfecto descreve hábitos e jeito de ser (\"tenía gafas\", \"cuando me enfadaba, golpeaba…\").",
+        "verificadoEm": "2026-12-10",
+        "legendas": "não conferidas",
+        "tipo": "vida-real",
+        "perguntas": [
+          {
+            "pergunta": "¿Qué está haciendo David con el móvil al principio de la conversación?",
+            "resposta": "Está ordenando o borrando fotos para liberar espacio y ha encontrado fotos antiguas."
+          },
+          {
+            "pergunta": "¿Cómo era de niño, según lo que cuentan? Di dos rasgos.",
+            "resposta": "Tenía gafas, era tímido y un poco gruñón; se enfadaba con facilidad."
+          },
+          {
+            "pergunta": "¿Qué comida no le gustaba de pequeño?",
+            "resposta": "La verdura."
+          }
+        ]
+      },
       {
         "id": "KBQ3AWsKcFY",
         "titulo": "Los pasados en español | Spanish past tenses",
@@ -103,9 +227,18 @@
         "verificadoEm": "2026-12-04",
         "legendas": "es-auto",
         "perguntas": [
-          { "pergunta": "¿Dónde estaba la madre de Juan cuando él nació?", "resposta": "No estaba en casa: había salido a pedirle perejil a la vecina." },
-          { "pergunta": "Juan dice «nunca lo he contado». ¿Qué tiempo es y por qué lo usa?", "resposta": "Es el pretérito perfecto compuesto: habla de una experiencia de toda su vida hasta el momento presente." },
-          { "pergunta": "¿Por qué dejó su trabajo de detective en Londres?", "resposta": "Porque había mucha niebla y, al hacer la ronda, se golpeaba con las farolas." }
+          {
+            "pergunta": "¿Dónde estaba la madre de Juan cuando él nació?",
+            "resposta": "No estaba en casa: había salido a pedirle perejil a la vecina."
+          },
+          {
+            "pergunta": "Juan dice «nunca lo he contado». ¿Qué tiempo es y por qué lo usa?",
+            "resposta": "Es el pretérito perfecto compuesto: habla de una experiencia de toda su vida hasta el momento presente."
+          },
+          {
+            "pergunta": "¿Por qué dejó su trabajo de detective en Londres?",
+            "resposta": "Porque había mucha niebla y, al hacer la ronda, se golpeaba con las farolas."
+          }
         ]
       },
       {
@@ -120,9 +253,18 @@
         "verificadoEm": "2026-12-04",
         "legendas": "es-auto",
         "perguntas": [
-          { "pergunta": "Según el presentador, ¿qué forma prefieren los hablantes de España y cuál los de América Latina?", "resposta": "En España se usa más la forma compuesta (he visto, he hecho); en América Latina hay tendencia a usar el pretérito perfecto simple (vi, hice)." },
-          { "pergunta": "Para un hablante latinoamericano, ¿qué diferencia hay entre «Pablo no ha llegado a clase» y «Pablo no llegó a clase»?", "resposta": "«No ha llegado» deja abierta la posibilidad de que todavía llegue; «no llegó» presenta el hecho como cerrado, sin esa posibilidad." },
-          { "pergunta": "En el uso latinoamericano, ¿importa si la acción terminó hace dos días o hace cinco minutos?", "resposta": "No. Si la acción ya terminó, se usa el pretérito perfecto simple, salvo que todavía pueda cumplirse." }
+          {
+            "pergunta": "Según el presentador, ¿qué forma prefieren los hablantes de España y cuál los de América Latina?",
+            "resposta": "En España se usa más la forma compuesta (he visto, he hecho); en América Latina hay tendencia a usar el pretérito perfecto simple (vi, hice)."
+          },
+          {
+            "pergunta": "Para un hablante latinoamericano, ¿qué diferencia hay entre «Pablo no ha llegado a clase» y «Pablo no llegó a clase»?",
+            "resposta": "«No ha llegado» deja abierta la posibilidad de que todavía llegue; «no llegó» presenta el hecho como cerrado, sin esa posibilidad."
+          },
+          {
+            "pergunta": "En el uso latinoamericano, ¿importa si la acción terminó hace dos días o hace cinco minutos?",
+            "resposta": "No. Si la acción ya terminó, se usa el pretérito perfecto simple, salvo que todavía pueda cumplirse."
+          }
         ]
       }
     ],
@@ -138,7 +280,12 @@
         "competencia": "gramatica",
         "nivel": "B2",
         "pergunta": "Ayer ___ con el director y le ___ mi propuesta.",
-        "opcoes": ["he hablado / he presentado", "hablé / presenté", "hablaba / presentaba", "hablé / presentaba"],
+        "opcoes": [
+          "he hablado / he presentado",
+          "hablé / presenté",
+          "hablaba / presentaba",
+          "hablé / presentaba"
+        ],
         "correta": 1,
         "explicacao": "*Ayer* é um tempo encerrado e as duas ações são pontuais e sucessivas: indefinido nas duas (*hablé, presenté*). O perfecto não combina com *ayer*, e o imperfecto descreveria hábito ou ação em curso.",
         "exemplo": "El lunes pasado llamé a la proveedora y le pedí un nuevo presupuesto."
@@ -152,7 +299,10 @@
         "nivel": "B2",
         "frase": "Mientras el técnico ___ el servidor, se fue la luz en todo el edificio.",
         "verbo": "reparar",
-        "respostas": ["reparaba", "estaba reparando"],
+        "respostas": [
+          "reparaba",
+          "estaba reparando"
+        ],
         "explicacao": "A ação em curso, interrompida por outra, vai no imperfecto (*reparaba*) ou em *estar* no imperfecto + gerúndio (*estaba reparando*). A ação que interrompe vai no indefinido (*se fue*).",
         "exemplo": "Mientras redactaba el contrato, sonó el teléfono."
       },
@@ -164,7 +314,20 @@
         "competencia": "gramatica",
         "nivel": "B2",
         "texto": "Cuando yo era pequeña, mi madre ___ (trabajar) en una fábrica textil y cada mañana nos ___ (llevar) al colegio en bicicleta. Un día, la fábrica ___ (cerrar) y todo ___ (cambiar).",
-        "respostas": [["trabajaba"], ["llevaba"], ["cerró"], ["cambió"]],
+        "respostas": [
+          [
+            "trabajaba"
+          ],
+          [
+            "llevaba"
+          ],
+          [
+            "cerró"
+          ],
+          [
+            "cambió"
+          ]
+        ],
         "dica": "Duas lacunas descrevem a rotina; duas contam o que aconteceu.",
         "explicacao": "*Trabajaba* e *llevaba* descrevem a situação e o hábito (imperfecto). *Un día* introduz um fato pontual que muda a história: *cerró* e *cambió* (indefinido).",
         "exemplo": "Cuando vivíamos en Quito, mi padre daba clases en la universidad; un día le ofrecieron un puesto en Madrid y aceptó."
@@ -189,7 +352,9 @@
         "competencia": "gramatica",
         "nivel": "B2",
         "frase": "El año pasado he viajado tres veces a Chile por trabajo.",
-        "respostas": ["El año pasado viajé tres veces a Chile por trabajo."],
+        "respostas": [
+          "El año pasado viajé tres veces a Chile por trabajo."
+        ],
         "explicacao": "*El año pasado* é um período encerrado: pede indefinido (*viajé*) em todas as variedades. *Este año* aceitaria o perfecto (*he viajado*) na norma peninsular.",
         "exemplo": "El mes pasado firmamos dos contratos; este mes todavía no hemos firmado ninguno."
       },
@@ -201,12 +366,30 @@
         "competencia": "lexico",
         "nivel": "B2",
         "pares": [
-          ["Conocí a mi socia en 2015.", "Vi minha sócia pela primeira vez em 2015."],
-          ["Conocía a mi socia desde la universidad.", "Eu já conhecia minha sócia desde a faculdade."],
-          ["Supe la noticia por la radio.", "Fiquei sabendo da notícia pelo rádio."],
-          ["Sabía la noticia desde el lunes.", "Eu já sabia da notícia desde segunda."],
-          ["Quise llamarte, pero no pude.", "Tentei te ligar, mas não consegui."],
-          ["Quería llamarte, pero se me olvidó.", "Eu tinha a intenção de te ligar, mas esqueci."]
+          [
+            "Conocí a mi socia en 2015.",
+            "Vi minha sócia pela primeira vez em 2015."
+          ],
+          [
+            "Conocía a mi socia desde la universidad.",
+            "Eu já conhecia minha sócia desde a faculdade."
+          ],
+          [
+            "Supe la noticia por la radio.",
+            "Fiquei sabendo da notícia pelo rádio."
+          ],
+          [
+            "Sabía la noticia desde el lunes.",
+            "Eu já sabia da notícia desde segunda."
+          ],
+          [
+            "Quise llamarte, pero no pude.",
+            "Tentei te ligar, mas não consegui."
+          ],
+          [
+            "Quería llamarte, pero se me olvidó.",
+            "Eu tinha a intenção de te ligar, mas esqueci."
+          ]
         ],
         "explicacao": "No indefinido, *conocer, saber* e *querer* indicam um momento ou uma ação realizada (conhecer, ficar sabendo, tentar). No imperfecto, indicam um estado ou uma intenção que já existia.",
         "exemplo": "Cuando supe que la empresa cerraba, ya conocía a varias personas en otra compañía."
@@ -218,7 +401,14 @@
         "assunto": "indefinido-imperfecto",
         "competencia": "gramatica",
         "nivel": "B2",
-        "itens": ["Estaba", "revisando", "el contrato", "cuando", "sonó", "el teléfono."],
+        "itens": [
+          "Estaba",
+          "revisando",
+          "el contrato",
+          "cuando",
+          "sonó",
+          "el teléfono."
+        ],
         "explicacao": "A ação em curso (*estaba revisando*) forma o cenário; *cuando* introduz a ação pontual que a interrompe (*sonó*).",
         "exemplo": "Estábamos cenando cuando se fue la luz."
       },
@@ -237,7 +427,11 @@
           "Hace un rato he hablado con ella.",
           "El lunes pasado hemos firmado el contrato."
         ],
-        "corretas": [0, 2, 3],
+        "corretas": [
+          0,
+          2,
+          3
+        ],
         "explicacao": "Na Espanha, o perfecto compuesto vale para o que aconteceu hoje (*esta mañana, hace un rato*) e para experiências (*nunca*). *En 2020* e *el lunes pasado* são períodos encerrados: pedem indefinido (*cambié, firmamos*).",
         "exemplo": "Hace media hora he recibido tu mensaje, pero ayer no recibí nada."
       },
@@ -334,7 +528,14 @@
         "Conocí a mi jefa en 2020; ya conocía a su socio."
       ],
       "cuidado": "Tenho trabalhado não é tengo trabajado: use he trabajado, he estado trabajando ou llevo semanas trabajando. O auxiliar é sempre haber.",
-      "palavrasChave": ["indefinido", "perfecto compuesto", "imperfecto", "marcadores temporais", "Espanha × América", "conocí / conocía"],
+      "palavrasChave": [
+        "indefinido",
+        "perfecto compuesto",
+        "imperfecto",
+        "marcadores temporais",
+        "Espanha × América",
+        "conocí / conocía"
+      ],
       "assunto": "indefinido-imperfecto",
       "nivel": "B2"
     },
@@ -351,16 +552,26 @@
         "exemploPt": "Trabalha no departamento jurídico de uma seguradora.",
         "lacuna": "La ___ no quiere pagar los daños del accidente.",
         "respostaLacuna": "aseguradora",
-        "sinonimos": ["compañía de seguros"],
+        "sinonimos": [
+          "compañía de seguros"
+        ],
         "antonimos": [],
-        "colocacoes": ["contratar una aseguradora", "la aseguradora cubre los daños"],
+        "colocacoes": [
+          "contratar una aseguradora",
+          "la aseguradora cubre los daños"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Dizer *seguradora*, que não existe em espanhol."],
+        "errosComuns": [
+          "Dizer *seguradora*, que não existe em espanhol."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho", "economia"]
+        "tags": [
+          "trabalho",
+          "economia"
+        ]
       },
       {
         "palavra": "corte de luz",
@@ -374,16 +585,25 @@
         "exemploPt": "Uma queda de energia deixou metade do bairro sem serviço por três horas.",
         "lacuna": "Perdimos todo el trabajo por un ___.",
         "respostaLacuna": "corte de luz",
-        "sinonimos": ["apagón"],
+        "sinonimos": [
+          "apagón"
+        ],
         "antonimos": [],
-        "colocacoes": ["sufrir un corte de luz", "un corte de luz programado"],
+        "colocacoes": [
+          "sufrir un corte de luz",
+          "un corte de luz programado"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Traduzir literalmente *queda de luz*."],
+        "errosComuns": [
+          "Traduzir literalmente *queda de luz*."
+        ],
         "nivel": "B2",
-        "tags": ["cotidiano"]
+        "tags": [
+          "cotidiano"
+        ]
       },
       {
         "palavra": "atender una llamada",
@@ -397,16 +617,26 @@
         "exemploPt": "Atendemos mais de duzentas ligações em uma só manhã.",
         "lacuna": "Disculpad, tengo que salir un momento a ___.",
         "respostaLacuna": "atender una llamada",
-        "sinonimos": ["contestar el teléfono"],
+        "sinonimos": [
+          "contestar el teléfono"
+        ],
         "antonimos": [],
-        "colocacoes": ["atender las llamadas de los clientes", "atender una llamada urgente"],
+        "colocacoes": [
+          "atender las llamadas de los clientes",
+          "atender una llamada urgente"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Usar *ligación*: em espanhol é *llamada*."],
+        "errosComuns": [
+          "Usar *ligación*: em espanhol é *llamada*."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho", "profissional"]
+        "tags": [
+          "trabalho",
+          "profissional"
+        ]
       },
       {
         "palavra": "mostrarse comprensivo",
@@ -420,16 +650,29 @@
         "exemploPt": "Os clientes se mostraram compreensivos com o atraso.",
         "lacuna": "Mi jefa se mostró muy ___ cuando le conté el problema.",
         "respostaLacuna": "comprensiva",
-        "sinonimos": ["ser comprensivo", "mostrarse tolerante"],
-        "antonimos": ["mostrarse intransigente"],
-        "colocacoes": ["mostrarse comprensivo con alguien", "mostrarse comprensivo ante un error"],
+        "sinonimos": [
+          "ser comprensivo",
+          "mostrarse tolerante"
+        ],
+        "antonimos": [
+          "mostrarse intransigente"
+        ],
+        "colocacoes": [
+          "mostrarse comprensivo con alguien",
+          "mostrarse comprensivo ante un error"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Confundir *comprensivo* (que compreende os outros) com *comprensible* (que se pode entender)."],
+        "errosComuns": [
+          "Confundir *comprensivo* (que compreende os outros) com *comprensible* (que se pode entender)."
+        ],
         "nivel": "B2",
-        "tags": ["emocoes", "trabalho"]
+        "tags": [
+          "emocoes",
+          "trabalho"
+        ]
       },
       {
         "palavra": "por mi parte",
@@ -443,16 +686,27 @@
         "exemploPt": "De minha parte, não vejo problema em mudar a data.",
         "lacuna": "___, estoy de acuerdo con la propuesta.",
         "respostaLacuna": "Por mi parte",
-        "sinonimos": ["en cuanto a mí", "por lo que a mí respecta"],
+        "sinonimos": [
+          "en cuanto a mí",
+          "por lo que a mí respecta"
+        ],
         "antonimos": [],
-        "colocacoes": ["por su parte", "por nuestra parte"],
+        "colocacoes": [
+          "por su parte",
+          "por nuestra parte"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Trocar por *de mi parte*: no espanhol geral, *de mi parte* significa sobretudo 'em meu nome' (*Salúdala de mi parte*); para 'quanto a mim', prefira *por mi parte*."],
+        "errosComuns": [
+          "Trocar por *de mi parte*: no espanhol geral, *de mi parte* significa sobretudo 'em meu nome' (*Salúdala de mi parte*); para 'quanto a mim', prefira *por mi parte*."
+        ],
         "nivel": "B2",
-        "tags": ["conector", "expressao"]
+        "tags": [
+          "conector",
+          "expressao"
+        ]
       },
       {
         "palavra": "a mano",
@@ -466,16 +720,27 @@
         "exemploPt": "Durante o apagão anotamos cada caso à mão.",
         "lacuna": "Prefiero tomar apuntes ___ que en el portátil.",
         "respostaLacuna": "a mano",
-        "sinonimos": ["manualmente"],
-        "antonimos": ["a máquina"],
-        "colocacoes": ["escribir a mano", "hecho a mano"],
+        "sinonimos": [
+          "manualmente"
+        ],
+        "antonimos": [
+          "a máquina"
+        ],
+        "colocacoes": [
+          "escribir a mano",
+          "hecho a mano"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Escrever *à mano*: o espanhol não tem crase."],
+        "errosComuns": [
+          "Escrever *à mano*: o espanhol não tem crase."
+        ],
         "nivel": "B2",
-        "tags": ["cotidiano"]
+        "tags": [
+          "cotidiano"
+        ]
       },
       {
         "palavra": "ataque informático",
@@ -489,16 +754,25 @@
         "exemploPt": "Um ataque cibernético bloqueou os servidores do hospital.",
         "lacuna": "La empresa sufrió un ___ y perdió los datos de miles de clientes.",
         "respostaLacuna": "ataque informático",
-        "sinonimos": ["ciberataque"],
+        "sinonimos": [
+          "ciberataque"
+        ],
         "antonimos": [],
-        "colocacoes": ["sufrir un ataque informático", "prevenir ataques informáticos"],
+        "colocacoes": [
+          "sufrir un ataque informático",
+          "prevenir ataques informáticos"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Dizer *ataque hacker* em texto formal; o termo padrão é *ataque informático* ou *ciberataque*."],
+        "errosComuns": [
+          "Dizer *ataque hacker* em texto formal; o termo padrão é *ataque informático* ou *ciberataque*."
+        ],
         "nivel": "B2",
-        "tags": ["tecnologia"]
+        "tags": [
+          "tecnologia"
+        ]
       },
       {
         "palavra": "llevar (tiempo) en",
@@ -512,16 +786,26 @@
         "exemploPt": "Estou há doze anos nesta empresa e nunca vi nada assim.",
         "lacuna": "Mi hermana ___ cinco años en Berlín.",
         "respostaLacuna": "lleva",
-        "sinonimos": ["estar desde hace (tiempo) en"],
+        "sinonimos": [
+          "estar desde hace (tiempo) en"
+        ],
         "antonimos": [],
-        "colocacoes": ["llevar años en un puesto", "llevar poco tiempo en la ciudad"],
+        "colocacoes": [
+          "llevar años en un puesto",
+          "llevar poco tiempo en la ciudad"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Dizer *estoy hace doce años en la empresa*; o natural é *llevo doce años en la empresa* ou *estoy en la empresa desde hace doce años*."],
+        "errosComuns": [
+          "Dizer *estoy hace doce años en la empresa*; o natural é *llevo doce años en la empresa* ou *estoy en la empresa desde hace doce años*."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho", "expressao"]
+        "tags": [
+          "trabalho",
+          "expressao"
+        ]
       },
       {
         "palavra": "a los (diez minutos)",
@@ -535,16 +819,27 @@
         "exemploPt": "Dez minutos depois chegou um e-mail do diretor técnico.",
         "lacuna": "Empezó en la empresa en marzo y ___ dos meses ya era jefa de equipo.",
         "respostaLacuna": "a los",
-        "sinonimos": ["al cabo de", "después de"],
+        "sinonimos": [
+          "al cabo de",
+          "después de"
+        ],
         "antonimos": [],
-        "colocacoes": ["a los pocos días", "a los dos años"],
+        "colocacoes": [
+          "a los pocos días",
+          "a los dos años"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Confundir com *hace diez minutos* (há dez minutos, contando a partir de agora)."],
+        "errosComuns": [
+          "Confundir com *hace diez minutos* (há dez minutos, contando a partir de agora)."
+        ],
         "nivel": "B2",
-        "tags": ["expressao", "conector"]
+        "tags": [
+          "expressao",
+          "conector"
+        ]
       }
     ]
   }

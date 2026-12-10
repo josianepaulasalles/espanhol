@@ -33,7 +33,7 @@ export async function render(pag, rota) {
       d.progresso?.melhorPontuacao != null ? h('span', `Melhor resultado: ${d.progresso.melhorPontuacao}%`) : null),
     d.professor ? h('p.alerta.alerta-info', icone('info'), `Seu professor trabalhou este assunto em ${dataBr(d.professor[0].data)} (${d.professor[0].titulo}).`) : null,
     h('p.texto-2', cat.descricao),
-    cat.objetivos?.length ? h('ul.texto-2', { style: { margin: 0, paddingLeft: '1.2em' } }, cat.objetivos.map((o) => h('li', o))) : null));
+    cat.objetivos?.length ? h('details', h('summary.sutil', { style: { cursor: 'pointer' } }, 'Objetivos da aula'), h('ul.texto-2', { style: { margin: '8px 0 0', paddingLeft: '1.2em' } }, cat.objetivos.map((o) => h('li', o)))) : null));
 
   if (!d.aula) {
     pag.append(naoPronta(d, slug));
@@ -127,23 +127,60 @@ function naoPronta(d, slug) {
 // ---------- Entender ----------
 function parteEntender(e) {
   const box = h('div.pilha');
-  if (e.intro) box.append(h('div.card.leitura', textoRico(e.intro)));
-  for (const s of e.secoes || []) {
-    const card = h('div.card.secao-aula.pilha-sm', h('h3', s.titulo), h('div.leitura', textoRico(s.texto)));
-    if (s.tabela?.cabecalho?.length) {
-      card.append(h('div.tabela-wrap', h('table.tabela', h('thead', h('tr', s.tabela.cabecalho.map((c) => h('th', { scope: 'col' }, c)))),
-        h('tbody', s.tabela.linhas.map((l) => h('tr', l.map((c) => h('td', { lang: 'es' }, c))))))));
-    }
-    if (s.exemplos?.length) card.append(listaExemplos(s.exemplos));
-    box.append(card);
+  const secoes = e.secoes || [];
+  // 1) Em 1 minuto: a regra, dois exemplos e o erro mais comum. Sem paredão de texto.
+  const exemplos = secoes.flatMap((x) => x.exemplos || []).slice(0, 2);
+  const erro = (e.erros || [])[0];
+  box.append(h('div.card.resumo-minuto.pilha-sm',
+    h('p.sutil', 'Em 1 minuto'),
+    e.regra ? h('p.regra', e.regra) : null,
+    exemplos.length ? listaExemplos(exemplos) : null,
+    erro ? h('div.erro-br',
+      h('div.nao', h('b', 'Não'), h('span', { lang: 'es' }, erro.nao)),
+      h('div.sim', h('b', 'Sim'), h('span', { lang: 'es' }, erro.sim)),
+      h('div', h('b', 'Por quê'), erro.porque)) : null));
+
+  // 2) Explicação completa: uma seção por vez, a pessoa avança quando quiser
+  if (secoes.length) {
+    const passo = h('div.pilha-sm');
+    const progresso = h('span.sutil', { 'aria-live': 'polite' });
+    let i = -1;
+    const proximoBtn = h('button.btn.btn-escuro', { type: 'button', hidden: true });
+    const cartaoSecao = (x) => {
+      const card = h('div.card.secao-aula.pilha-sm', h('h3', x.titulo), h('div.leitura', textoRico(x.texto)));
+      if (x.tabela?.cabecalho?.length) {
+        card.append(h('div.tabela-wrap', h('table.tabela', h('thead', h('tr', x.tabela.cabecalho.map((c) => h('th', { scope: 'col' }, c)))),
+          h('tbody', x.tabela.linhas.map((l) => h('tr', l.map((c) => h('td', { lang: 'es' }, c))))))));
+      }
+      if (x.exemplos?.length) card.append(listaExemplos(x.exemplos));
+      return card;
+    };
+    const avancar = () => {
+      i++;
+      if (i < secoes.length) {
+        const card = cartaoSecao(secoes[i]);
+        passo.append(card);
+        if (i > 0) card.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+      progresso.textContent = `${Math.min(i + 1, secoes.length)} de ${secoes.length}`;
+      if (i >= secoes.length - 1) {
+        proximoBtn.remove();
+        if ((e.erros || []).length > 1) {
+          passo.append(h('div.card.pilha-sm', h('h3', 'Outros erros comuns de brasileiros'), h('div.erros-br', e.erros.slice(1).map((x) => h('div.erro-br',
+            h('div.nao', h('b', 'Não'), h('span', { lang: 'es' }, x.nao)),
+            h('div.sim', h('b', 'Sim'), h('span', { lang: 'es' }, x.sim)),
+            h('div', h('b', 'Por quê'), x.porque))))));
+        }
+      } else {
+        limpar(proximoBtn).append(`Próximo: ${secoes[i + 1].titulo}`, icone('seta'));
+      }
+    };
+    proximoBtn.addEventListener('click', avancar);
+    const abrir = h('button.btn', { type: 'button', onclick: () => { abrir.remove(); proximoBtn.hidden = false; avancar(); } }, 'Ver a explicação completa', icone('seta'));
+    box.append(h('div.linha-flex', abrir, progresso), passo, h('div.nao-imprimir', proximoBtn));
+    // na impressão, tudo aparece
+    box.append(h('div.so-imprimir', secoes.map(cartaoSecao)));
   }
-  if (e.erros?.length) {
-    box.append(h('div.card.pilha-sm', h('h3', 'Erros comuns de brasileiros'), h('div.erros-br', e.erros.map((x) => h('div.erro-br',
-      h('div.nao', h('b', 'Não'), h('span', { lang: 'es' }, x.nao)),
-      h('div.sim', h('b', 'Sim'), h('span', { lang: 'es' }, x.sim)),
-      h('div', h('b', 'Por quê'), x.porque))))));
-  }
-  if (e.regra) box.append(h('p.regra', e.regra));
   return box;
 }
 
@@ -192,7 +229,7 @@ function parteVer(v, slug, aula) {
     const trecho = x.inicio || (x.fim && x.fim < x.duracao) ? ` · trecho ${mmss(inicio)}–${mmss(fim || x.duracao)}` : '';
     box.append(h('div.card.pilha-sm',
       area,
-      h('div', h('h3', x.titulo), h('p.sutil', `${x.canal} · ${mmss(x.duracao)}${trecho} · verificado em ${dataBr(x.verificadoEm)} · legendas: ${x.legendas || 'não conferidas'}`)),
+      h('div', h('span.chip', { class: x.tipo === 'vida-real' ? 'chip-ciano' : 'chip-lilas', style: { marginBottom: '6px' } }, x.tipo === 'vida-real' ? 'Vida real: nativos falando' : 'Explicação'), h('h3', x.titulo), h('p.sutil', `${x.canal} · ${mmss(x.duracao)}${trecho} · verificado em ${dataBr(x.verificadoEm)} · legendas: ${x.legendas || 'não conferidas'}`)),
       x.objetivo ? h('p.texto-2', x.objetivo) : null,
       x.perguntas?.length ? perguntas(x.perguntas) : null,
       h('div.linha-flex.nao-imprimir', h('a.sutil', { href: x.urlOriginal || `https://www.youtube.com/watch?v=${x.id}`, target: '_blank', rel: 'noopener noreferrer' }, 'Abrir no YouTube'),

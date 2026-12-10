@@ -120,6 +120,7 @@ ordem: `entender`, `ler`, `verEmCena`, `ouvir`, `discutir`, `escrever`, `pratica
       "duracao": 312, "inicio": 0, "fim": 312,
       "objetivo": "O que observar.",
       "verificadoEm": "2026-12-04", "legendas": "es-auto | es | nenhuma",
+      "tipo": "explicacao | vida-real",
       "perguntas": [{ "pergunta": "...", "resposta": "..." }]
     }],
     "semVideo": "Texto mostrado quando não há vídeo verificado."

@@ -15,57 +15,135 @@
         "titulo": "Uma raiz, dois tempos",
         "texto": "Futuro e condicional se formam sobre o infinitivo, e os irregulares compartilham a mesma raiz: quem sabe *tendré* sabe *tendría*. Os tempos compostos usam *haber*: *habré terminado* (futuro compuesto, o que estará concluído) e *habría terminado* (condicional compuesto).",
         "tabela": {
-          "cabecalho": ["Infinitivo", "Futuro", "Condicional"],
+          "cabecalho": [
+            "Infinitivo",
+            "Futuro",
+            "Condicional"
+          ],
           "linhas": [
-            ["hablar, comer, vivir", "hablaré, comeré, viviré", "hablaría, comería, viviría"],
-            ["tener, poner, salir, venir", "tendré, pondré, saldré, vendré", "tendría, pondría, saldría, vendría"],
-            ["poder, saber, haber, querer", "podré, sabré, habré, querré", "podría, sabría, habría, querría"],
-            ["decir, hacer", "diré, haré", "diría, haría"],
-            ["caber, valer", "cabré, valdré", "cabría, valdría"]
+            [
+              "hablar, comer, vivir",
+              "hablaré, comeré, viviré",
+              "hablaría, comería, viviría"
+            ],
+            [
+              "tener, poner, salir, venir",
+              "tendré, pondré, saldré, vendré",
+              "tendría, pondría, saldría, vendría"
+            ],
+            [
+              "poder, saber, haber, querer",
+              "podré, sabré, habré, querré",
+              "podría, sabría, habría, querría"
+            ],
+            [
+              "decir, hacer",
+              "diré, haré",
+              "diría, haría"
+            ],
+            [
+              "caber, valer",
+              "cabré, valdré",
+              "cabría, valdría"
+            ]
           ]
         },
         "exemplos": [
-          { "es": "Para marzo habremos cerrado la venta.", "pt": "Até março teremos fechado a venda." }
+          {
+            "es": "Para marzo habremos cerrado la venta.",
+            "pt": "Até março teremos fechado a venda."
+          }
         ]
       },
       {
         "titulo": "Supor sem dizer «supongo»",
         "texto": "Em espanhol, o próprio tempo verbal pode expressar suposição: recua-se um passo no sistema. O presente vira futuro; o perfecto vira futuro compuesto; o indefinido e o imperfecto viram condicional; o pluscuamperfecto vira condicional compuesto. É o equivalente do nosso *deve ser, deve ter saído, devia estar*.",
         "tabela": {
-          "cabecalho": ["Certeza", "Suposição", "Em português"],
+          "cabecalho": [
+            "Certeza",
+            "Suposição",
+            "Em português"
+          ],
           "linhas": [
-            ["Está en casa.", "Estará en casa.", "Deve estar em casa."],
-            ["Ha salido.", "Habrá salido.", "Deve ter saído."],
-            ["Salió. / Estaba cansado.", "Saldría. / Estaría cansado.", "Deve ter saído. / Devia estar cansado."],
-            ["Ya había salido.", "Ya habría salido.", "Já devia ter saído."]
+            [
+              "Está en casa.",
+              "Estará en casa.",
+              "Deve estar em casa."
+            ],
+            [
+              "Ha salido.",
+              "Habrá salido.",
+              "Deve ter saído."
+            ],
+            [
+              "Salió. / Estaba cansado.",
+              "Saldría. / Estaría cansado.",
+              "Deve ter saído. / Devia estar cansado."
+            ],
+            [
+              "Ya había salido.",
+              "Ya habría salido.",
+              "Já devia ter saído."
+            ]
           ]
         },
         "exemplos": [
-          { "es": "—¿Quién llama a estas horas? —Será el repartidor.", "pt": "—Quem está ligando a esta hora? —Deve ser o entregador." },
-          { "es": "No contestó a mi mensaje anoche; estaría durmiendo.", "pt": "Ele não respondeu minha mensagem ontem à noite; devia estar dormindo." }
+          {
+            "es": "—¿Quién llama a estas horas? —Será el repartidor.",
+            "pt": "—Quem está ligando a esta hora? —Deve ser o entregador."
+          },
+          {
+            "es": "No contestó a mi mensaje anoche; estaría durmiendo.",
+            "pt": "Ele não respondeu minha mensagem ontem à noite; devia estar dormindo."
+          }
         ]
       },
       {
         "titulo": "Cortesia: o condicional suaviza",
         "texto": "O condicional tira a força de pedidos, desejos, conselhos e opiniões. Compare *Quiero hablar con el responsable* com *Querría* (ou *Me gustaría*) *hablar con el responsable*. Fórmulas úteis: *¿Podría...?, ¿Le importaría...?, ¿Sería posible...?, Deberías..., Yo diría que...* Na imprensa, o condicional também marca informação não confirmada: *El acuerdo costaría tres millones*.",
         "exemplos": [
-          { "es": "¿Le importaría enviarme el contrato antes del viernes?", "pt": "O senhor se importaria de me enviar o contrato antes de sexta?" },
-          { "es": "Según fuentes de la empresa, el director dimitiría la próxima semana.", "pt": "Segundo fontes da empresa, o diretor deve renunciar na próxima semana (informação não confirmada)." }
+          {
+            "es": "¿Le importaría enviarme el contrato antes del viernes?",
+            "pt": "O senhor se importaria de me enviar o contrato antes de sexta?"
+          },
+          {
+            "es": "Según fuentes de la empresa, el director dimitiría la próxima semana.",
+            "pt": "Segundo fontes da empresa, o diretor deve renunciar na próxima semana (informação não confirmada)."
+          }
         ]
       },
       {
         "titulo": "O futuro visto do passado",
         "texto": "Quando se relata no passado algo que era futuro naquele momento, usa-se o condicional: *Dijo que llegaría a las ocho*. Para o que estaria concluído antes de um momento futuro, o condicional compuesto: *Prometió que para el viernes habría terminado*. Se o fato ainda é futuro agora, o futuro também é possível: *Anunció que la obra terminará en 2028*.",
         "exemplos": [
-          { "es": "La consultora nos aseguró que el sistema estaría listo en enero.", "pt": "A consultoria nos garantiu que o sistema estaria pronto em janeiro." }
+          {
+            "es": "La consultora nos aseguró que el sistema estaría listo en enero.",
+            "pt": "A consultoria nos garantiu que o sistema estaria pronto em janeiro."
+          }
         ]
       }
     ],
     "erros": [
-      { "nao": "¿Será que el cliente ya ha pagado?", "sim": "¿Habrá pagado ya el cliente?", "porque": "Em português usamos *será que...?*; no espanhol geral, a dúvida vai no próprio verbo (futuro compuesto para o passado recente). *¿Será que...?* é regional (Colômbia, Venezuela) e não serve como fórmula geral." },
-      { "nao": "Si tendría tiempo, haría el máster.", "sim": "Si tuviera tiempo, haría el máster.", "porque": "Depois do *si* condicional não se usa condicional: a hipótese vai no imperfecto de subjuntivo, e o condicional fica na outra oração." },
-      { "nao": "Me gustaría de hablar con el responsable.", "sim": "Me gustaría hablar con el responsable.", "porque": "*Gostar de* leva preposição em português; *gustar* não, porque o que agrada é o sujeito da frase." },
-      { "nao": "¿Podrías me enviar el informe?", "sim": "¿Podrías enviarme el informe?", "porque": "O pronome átono vai antes do verbo conjugado (*¿Me podrías enviar...?*) ou colado ao infinitivo (*enviarme*), nunca solto entre os dois." }
+      {
+        "nao": "¿Será que el cliente ya ha pagado?",
+        "sim": "¿Habrá pagado ya el cliente?",
+        "porque": "Em português usamos *será que...?*; no espanhol geral, a dúvida vai no próprio verbo (futuro compuesto para o passado recente). *¿Será que...?* é regional (Colômbia, Venezuela) e não serve como fórmula geral."
+      },
+      {
+        "nao": "Si tendría tiempo, haría el máster.",
+        "sim": "Si tuviera tiempo, haría el máster.",
+        "porque": "Depois do *si* condicional não se usa condicional: a hipótese vai no imperfecto de subjuntivo, e o condicional fica na outra oração."
+      },
+      {
+        "nao": "Me gustaría de hablar con el responsable.",
+        "sim": "Me gustaría hablar con el responsable.",
+        "porque": "*Gostar de* leva preposição em português; *gustar* não, porque o que agrada é o sujeito da frase."
+      },
+      {
+        "nao": "¿Podrías me enviar el informe?",
+        "sim": "¿Podrías enviarme el informe?",
+        "porque": "O pronome átono vai antes do verbo conjugado (*¿Me podrías enviar...?*) ou colado ao infinitivo (*enviarme*), nunca solto entre os dois."
+      }
     ],
     "regra": "O futuro supõe sobre o presente e o futuro compuesto sobre o passado recente; o condicional supõe sobre o passado, suaviza pedidos e opiniões e expressa o futuro visto do passado."
   },
@@ -73,13 +151,49 @@
     "titulo": "¿Quién habrá escrito este correo?",
     "texto": "Son las ocho de la mañana y en la bandeja de entrada hay un mensaje impecable de un proveedor. ¿Lo habrá redactado él o una inteligencia artificial? Hace unos años nadie se habría hecho esa pregunta; hoy es casi inevitable.\n\nLos expertos no se ponen de acuerdo. Según un informe reciente, en 2030 buena parte de las tareas administrativas se habrá automatizado, y muchos empleados tendrán que reciclarse. Otros analistas creen que el cambio será más lento: las empresas pequeñas, dicen, no podrán permitirse una transformación tan rápida.\n\nLo que sí parece claro es que nuestra manera de comunicarnos cambiará. Si una máquina puede escribir un correo cortés en segundos, ¿qué valor tendrá una nota escrita a mano? Quizá ninguno; o quizá, precisamente por eso, valdrá más que nunca.\n\nMi abuela, que fue secretaria durante cuarenta años, diría que la cortesía no se programa. Yo no estaría tan segura. Pero en algo sí le haría caso: antes de responder a ese proveedor, convendría leer el mensaje dos veces.",
     "perguntas": [
-      { "pergunta": "En la pregunta «¿Lo habrá redactado él o una inteligencia artificial?», ¿qué expresa el futuro compuesto?", "resposta": "Una suposición sobre una acción pasada reciente: la autora no sabe quién escribió el correo y lo supone (equivale a «¿Lo ha redactado él?» con duda)." },
-      { "pergunta": "¿Qué diferencia hay entre la previsión del informe y la de otros analistas?", "resposta": "El informe prevé que en 2030 muchas tareas administrativas se habrán automatizado; otros analistas creen que el cambio será más lento, porque las empresas pequeñas no podrán permitírselo." },
-      { "pergunta": "¿Qué consejo da la autora al final y con qué forma verbal lo suaviza?", "resposta": "Que convendría leer el mensaje dos veces antes de responder. Lo suaviza con el condicional (convendría)." }
+      {
+        "pergunta": "En la pregunta «¿Lo habrá redactado él o una inteligencia artificial?», ¿qué expresa el futuro compuesto?",
+        "resposta": "Una suposición sobre una acción pasada reciente: la autora no sabe quién escribió el correo y lo supone (equivale a «¿Lo ha redactado él?» con duda)."
+      },
+      {
+        "pergunta": "¿Qué diferencia hay entre la previsión del informe y la de otros analistas?",
+        "resposta": "El informe prevé que en 2030 muchas tareas administrativas se habrán automatizado; otros analistas creen que el cambio será más lento, porque las empresas pequeñas no podrán permitírselo."
+      },
+      {
+        "pergunta": "¿Qué consejo da la autora al final y con qué forma verbal lo suaviza?",
+        "resposta": "Que convendría leer el mensaje dos veces antes de responder. Lo suaviza con el condicional (convendría)."
+      }
     ]
   },
   "verEmCena": {
     "videos": [
+      {
+        "id": "ax_zv35lzuE",
+        "titulo": "El tiempo de AEMET 15-06-2022",
+        "canal": "AEMET",
+        "urlOriginal": "https://www.youtube.com/watch?v=ax_zv35lzuE",
+        "duracao": 132,
+        "inicio": 0,
+        "fim": 132,
+        "objetivo": "Previsão do tempo oficial da AEMET (Espanha). Previsão é o lugar natural do futuro simple: \"subirán\", \"alcanzarán\", \"volverán a ser\", \"desaparecerá\", \"hará\". Anote quantos verbos no futuro você ouve.",
+        "verificadoEm": "2026-12-10",
+        "legendas": "não conferidas",
+        "tipo": "vida-real",
+        "perguntas": [
+          {
+            "pergunta": "¿Qué fenómeno meteorológico domina esos días?",
+            "resposta": "Una ola de calor."
+          },
+          {
+            "pergunta": "¿Qué temperaturas máximas se esperan esa tarde en las zonas más calurosas?",
+            "resposta": "De 40 a 42 grados."
+          },
+          {
+            "pergunta": "¿Qué pasará con la ola de calor de cara al fin de semana?",
+            "resposta": "Desaparecerá; las temperaturas bajarán."
+          }
+        ]
+      },
       {
         "id": "ZWPMLDmUq38",
         "titulo": "Expresar probabilidad (futuro y condicional)",
@@ -92,9 +206,18 @@
         "verificadoEm": "2026-12-04",
         "legendas": "es-auto",
         "perguntas": [
-          { "pergunta": "Según el video, ¿qué tiempo se usa para una suposición sobre el presente, como el precio actual de un billete?", "resposta": "El futuro simple: «No lo sé, costará unos cincuenta euros»." },
-          { "pergunta": "Si la pregunta es «¿Cuánto costó el billete?», ¿cómo se expresa la suposición?", "resposta": "Con el condicional simple: «Costaría unos cincuenta euros», y no con el futuro compuesto." },
-          { "pergunta": "¿Cuándo se usa el condicional compuesto para suponer?", "resposta": "Para una acción anterior a otra acción pasada: «Ya habría salido de casa cuando lo llamaste»." }
+          {
+            "pergunta": "Según el video, ¿qué tiempo se usa para una suposición sobre el presente, como el precio actual de un billete?",
+            "resposta": "El futuro simple: «No lo sé, costará unos cincuenta euros»."
+          },
+          {
+            "pergunta": "Si la pregunta es «¿Cuánto costó el billete?», ¿cómo se expresa la suposición?",
+            "resposta": "Con el condicional simple: «Costaría unos cincuenta euros», y no con el futuro compuesto."
+          },
+          {
+            "pergunta": "¿Cuándo se usa el condicional compuesto para suponer?",
+            "resposta": "Para una acción anterior a otra acción pasada: «Ya habría salido de casa cuando lo llamaste»."
+          }
         ]
       },
       {
@@ -109,9 +232,18 @@
         "verificadoEm": "2026-12-04",
         "legendas": "es-auto",
         "perguntas": [
-          { "pergunta": "¿Cuál es el primer secreto del condicional, según Juan?", "resposta": "Que el condicional no expresa una condición: se usa para situaciones hipotéticas o imaginarias, y nunca va después de «si»." },
-          { "pergunta": "¿Qué relación hay entre los verbos irregulares del futuro y los del condicional?", "resposta": "Son los mismos: tienen la misma raíz (podr-, dir-, tendr-) y solo cambia la terminación." },
-          { "pergunta": "¿Por qué decir «¿Me podrías dejar un bolígrafo?» o «Yo diría que...» en lugar de «¿Me puedes dejar...?» o «Creo que...»?", "resposta": "Para hablar de forma más educada, cortés o formal, o para dar una opinión con menos seguridad, admitiendo que uno puede estar equivocado." }
+          {
+            "pergunta": "¿Cuál es el primer secreto del condicional, según Juan?",
+            "resposta": "Que el condicional no expresa una condición: se usa para situaciones hipotéticas o imaginarias, y nunca va después de «si»."
+          },
+          {
+            "pergunta": "¿Qué relación hay entre los verbos irregulares del futuro y los del condicional?",
+            "resposta": "Son los mismos: tienen la misma raíz (podr-, dir-, tendr-) y solo cambia la terminación."
+          },
+          {
+            "pergunta": "¿Por qué decir «¿Me podrías dejar un bolígrafo?» o «Yo diría que...» en lugar de «¿Me puedes dejar...?» o «Creo que...»?",
+            "resposta": "Para hablar de forma más educada, cortés o formal, o para dar una opinión con menos seguridad, admitiendo que uno puede estar equivocado."
+          }
         ]
       }
     ],
@@ -127,7 +259,12 @@
         "competencia": "gramatica",
         "nivel": "B2",
         "pergunta": "—¿Dónde está Marta? No contesta al teléfono. —No sé, ___ en una reunión.",
-        "opcoes": ["está", "estará", "estaría", "habrá estado"],
+        "opcoes": [
+          "está",
+          "estará",
+          "estaría",
+          "habrá estado"
+        ],
         "correta": 1,
         "explicacao": "Suposição sobre o presente: futuro simple (*estará* = deve estar). *Está* seria certeza; *estaría* supõe sobre o passado; *habrá estado*, sobre um passado recente.",
         "exemplo": "—¿Cuántos años tiene el nuevo director? —Tendrá unos cincuenta."
@@ -141,7 +278,9 @@
         "nivel": "B2",
         "frase": "Según el pronóstico, mañana ___ frío en todo el norte del país.",
         "verbo": "hacer",
-        "respostas": ["hará"],
+        "respostas": [
+          "hará"
+        ],
         "explicacao": "*Hacer* tem raiz irregular *har-* no futuro e no condicional: *hará, haría*. Com fenômenos do tempo, o verbo fica na terceira pessoa do singular.",
         "exemplo": "Si se lo pides con tiempo, te dirá que sí."
       },
@@ -153,11 +292,26 @@
         "competencia": "gramatica",
         "nivel": "B2",
         "pares": [
-          ["Está en la oficina.", "Estará en la oficina."],
-          ["Tiene unos cuarenta años.", "Tendrá unos cuarenta años."],
-          ["Ha salido ya.", "Habrá salido ya."],
-          ["Salió temprano.", "Saldría temprano."],
-          ["Ya había salido.", "Ya habría salido."]
+          [
+            "Está en la oficina.",
+            "Estará en la oficina."
+          ],
+          [
+            "Tiene unos cuarenta años.",
+            "Tendrá unos cuarenta años."
+          ],
+          [
+            "Ha salido ya.",
+            "Habrá salido ya."
+          ],
+          [
+            "Salió temprano.",
+            "Saldría temprano."
+          ],
+          [
+            "Ya había salido.",
+            "Ya habría salido."
+          ]
         ],
         "explicacao": "A suposição recua um passo no sistema: presente → futuro; perfecto → futuro compuesto; indefinido ou imperfecto → condicional; pluscuamperfecto → condicional compuesto.",
         "exemplo": "Ya habría cerrado la tienda cuando llegaste; por eso no te abrieron."
@@ -192,7 +346,11 @@
           "Quiero que me mande el contrato hoy.",
           "¿Le importaría confirmar la fecha de la reunión?"
         ],
-        "corretas": [0, 2, 4],
+        "corretas": [
+          0,
+          2,
+          4
+        ],
         "explicacao": "O condicional suaviza o pedido (*¿Podría...?, Me gustaría..., ¿Le importaría...?*). O imperativo seco e *Quiero que...* soam como ordem num primeiro contato.",
         "exemplo": "¿Sería posible adelantar la reunión a las diez?"
       },
@@ -220,7 +378,16 @@
         "competencia": "gramatica",
         "nivel": "B2",
         "texto": "La ministra anunció que el nuevo tren ___ (llegar) a la ciudad en 2028 y que, para entonces, ya se ___ (terminar) las obras de la estación.",
-        "respostas": [["llegaría", "llegará"], ["habrían terminado", "habrán terminado"]],
+        "respostas": [
+          [
+            "llegaría",
+            "llegará"
+          ],
+          [
+            "habrían terminado",
+            "habrán terminado"
+          ]
+        ],
         "dica": "O verbo introdutor está no passado (anunció).",
         "explicacao": "Futuro visto do passado: condicional (*llegaría*) e, para o que estará concluído antes, condicional compuesto (*habrían terminado*). Como 2028 ainda é futuro hoje, o futuro (*llegará, habrán terminado*) também é aceito.",
         "exemplo": "El técnico nos dijo que vendría por la tarde y que para las seis lo habría arreglado."
@@ -327,7 +494,14 @@
         "Dijo que llamaría el lunes."
       ],
       "cuidado": "Nunca condicional depois do si condicional: Si tuviera tiempo, não Si tendría tiempo. E nada de gustaría de: Me gustaría hablar.",
-      "palavrasChave": ["futuro de probabilidade", "habrá + particípio", "condicional de cortesia", "habría + particípio", "futuro do passado", "si + imperfecto de subjuntivo"],
+      "palavrasChave": [
+        "futuro de probabilidade",
+        "habrá + particípio",
+        "condicional de cortesia",
+        "habría + particípio",
+        "futuro do passado",
+        "si + imperfecto de subjuntivo"
+      ],
       "assunto": "futuro-probabilidade",
       "nivel": "B2"
     },
@@ -345,15 +519,25 @@
         "lacuna": "Revisa la ___: te acabo de enviar el contrato.",
         "respostaLacuna": "bandeja de entrada",
         "sinonimos": [],
-        "antonimos": ["bandeja de salida"],
-        "colocacoes": ["vaciar la bandeja de entrada", "llegar a la bandeja de entrada"],
+        "antonimos": [
+          "bandeja de salida"
+        ],
+        "colocacoes": [
+          "vaciar la bandeja de entrada",
+          "llegar a la bandeja de entrada"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Traduzir como *caja de entrada*; o termo usual é *bandeja de entrada*."],
+        "errosComuns": [
+          "Traduzir como *caja de entrada*; o termo usual é *bandeja de entrada*."
+        ],
         "nivel": "B2",
-        "tags": ["tecnologia", "trabalho"]
+        "tags": [
+          "tecnologia",
+          "trabalho"
+        ]
       },
       {
         "palavra": "redactar",
@@ -367,16 +551,28 @@
         "exemploPt": "Redigiu o relatório em uma só tarde.",
         "lacuna": "¿Quién va a ___ el acta de la reunión?",
         "respostaLacuna": "redactar",
-        "sinonimos": ["escribir", "elaborar"],
+        "sinonimos": [
+          "escribir",
+          "elaborar"
+        ],
         "antonimos": [],
-        "colocacoes": ["redactar un informe", "redactar un contrato", "redactar el acta"],
+        "colocacoes": [
+          "redactar un informe",
+          "redactar un contrato",
+          "redactar el acta"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Escrever *redigir* ou *redatar*: em espanhol é *redactar*, com *c*."],
+        "errosComuns": [
+          "Escrever *redigir* ou *redatar*: em espanhol é *redactar*, com *c*."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho", "profissional"]
+        "tags": [
+          "trabalho",
+          "profissional"
+        ]
       },
       {
         "palavra": "ponerse de acuerdo",
@@ -390,16 +586,27 @@
         "exemploPt": "Os sócios não chegam a um acordo sobre o preço.",
         "lacuna": "Después de tres horas, por fin nos ___ de acuerdo.",
         "respostaLacuna": "pusimos",
-        "sinonimos": ["llegar a un acuerdo"],
-        "antonimos": ["discrepar"],
-        "colocacoes": ["ponerse de acuerdo en algo", "ponerse de acuerdo con alguien"],
+        "sinonimos": [
+          "llegar a un acuerdo"
+        ],
+        "antonimos": [
+          "discrepar"
+        ],
+        "colocacoes": [
+          "ponerse de acuerdo en algo",
+          "ponerse de acuerdo con alguien"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Confundir com *estar de acuerdo* (concordar): *ponerse* indica o processo de chegar ao acordo."],
+        "errosComuns": [
+          "Confundir com *estar de acuerdo* (concordar): *ponerse* indica o processo de chegar ao acordo."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho"]
+        "tags": [
+          "trabalho"
+        ]
       },
       {
         "palavra": "reciclarse",
@@ -413,16 +620,27 @@
         "exemploPt": "Muitos funcionários administrativos terão que se requalificar em análise de dados.",
         "lacuna": "Si no te ___, te quedarás atrás en el mercado laboral.",
         "respostaLacuna": "reciclas",
-        "sinonimos": ["actualizarse", "formarse"],
+        "sinonimos": [
+          "actualizarse",
+          "formarse"
+        ],
         "antonimos": [],
-        "colocacoes": ["reciclarse profesionalmente", "curso de reciclaje"],
+        "colocacoes": [
+          "reciclarse profesionalmente",
+          "curso de reciclaje"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Esquecer o pronome: com esse sentido o verbo é pronominal (*me reciclo, se recicló*)."],
+        "errosComuns": [
+          "Esquecer o pronome: com esse sentido o verbo é pronominal (*me reciclo, se recicló*)."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho", "educacao"]
+        "tags": [
+          "trabalho",
+          "educacao"
+        ]
       },
       {
         "palavra": "permitirse",
@@ -436,16 +654,25 @@
         "exemploPt": "As pequenas empresas não têm condições de fazer uma transformação tão rápida.",
         "lacuna": "Con este sueldo no me puedo ___ un piso en el centro.",
         "respostaLacuna": "permitir",
-        "sinonimos": ["costearse"],
+        "sinonimos": [
+          "costearse"
+        ],
         "antonimos": [],
-        "colocacoes": ["permitirse un lujo", "no poder permitirse algo"],
+        "colocacoes": [
+          "permitirse un lujo",
+          "no poder permitirse algo"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Usar sem o pronome (*no puedo permitir un piso*): com esse sentido é *permitirse*."],
+        "errosComuns": [
+          "Usar sem o pronome (*no puedo permitir un piso*): com esse sentido é *permitirse*."
+        ],
         "nivel": "B2",
-        "tags": ["economia"]
+        "tags": [
+          "economia"
+        ]
       },
       {
         "palavra": "hacer caso a alguien",
@@ -459,16 +686,28 @@
         "exemploPt": "Eu deveria ter dado ouvidos à minha avó.",
         "lacuna": "Nunca me haces ___ cuando te doy un consejo.",
         "respostaLacuna": "caso",
-        "sinonimos": ["escuchar a alguien"],
-        "antonimos": ["ignorar a alguien"],
-        "colocacoes": ["hacer caso a los consejos", "no hacer ni caso"],
+        "sinonimos": [
+          "escuchar a alguien"
+        ],
+        "antonimos": [
+          "ignorar a alguien"
+        ],
+        "colocacoes": [
+          "hacer caso a los consejos",
+          "no hacer ni caso"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Traduzir *fazer caso* como 'dar importância a coisas': em espanhol, *hacer caso a alguien* é sobretudo obedecer ou seguir o conselho."],
+        "errosComuns": [
+          "Traduzir *fazer caso* como 'dar importância a coisas': em espanhol, *hacer caso a alguien* é sobretudo obedecer ou seguir o conselho."
+        ],
         "nivel": "B2",
-        "tags": ["expressao", "cotidiano"]
+        "tags": [
+          "expressao",
+          "cotidiano"
+        ]
       },
       {
         "palavra": "convenir",
@@ -482,16 +721,26 @@
         "exemploPt": "Seria bom ler a mensagem duas vezes antes de responder.",
         "lacuna": "Te ___ descansar un poco antes del examen.",
         "respostaLacuna": "convendría",
-        "sinonimos": ["ser conveniente", "venir bien"],
+        "sinonimos": [
+          "ser conveniente",
+          "venir bien"
+        ],
         "antonimos": [],
-        "colocacoes": ["convendría + infinitivo", "no te conviene"],
+        "colocacoes": [
+          "convendría + infinitivo",
+          "no te conviene"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": false,
         "notaFalsoCognato": null,
-        "errosComuns": ["Conjugar como regular: o futuro é *convendrá* e o condicional *convendría*, como *venir*."],
+        "errosComuns": [
+          "Conjugar como regular: o futuro é *convendrá* e o condicional *convendría*, como *venir*."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho"]
+        "tags": [
+          "trabalho"
+        ]
       },
       {
         "palavra": "proveedor",
@@ -505,16 +754,31 @@
         "exemploPt": "Mudamos de fornecedor de material de escritório.",
         "lacuna": "El ___ nos ha prometido la entrega para el lunes.",
         "respostaLacuna": "proveedor",
-        "sinonimos": ["suministrador", "distribuidor"],
-        "antonimos": ["cliente"],
-        "colocacoes": ["cambiar de proveedor", "proveedor de servicios"],
+        "sinonimos": [
+          "suministrador",
+          "distribuidor"
+        ],
+        "antonimos": [
+          "cliente"
+        ],
+        "colocacoes": [
+          "cambiar de proveedor",
+          "proveedor de servicios"
+        ],
         "registro": "neutro",
         "variante": "general",
         "falsoCognato": true,
         "notaFalsoCognato": "Em português, *provedor* lembra sobretudo o de internet; em espanhol, *proveedor* é qualquer fornecedor (e também o de internet).",
-        "errosComuns": ["Usar *fornecedor*, que não existe em espanhol."],
+        "errosComuns": [
+          "Usar *fornecedor*, que não existe em espanhol."
+        ],
         "nivel": "B2",
-        "tags": ["trabalho", "economia", "profissional", "falso-cognato"]
+        "tags": [
+          "trabalho",
+          "economia",
+          "profissional",
+          "falso-cognato"
+        ]
       }
     ]
   }

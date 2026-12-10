@@ -1,3 +1,6 @@
+/* tamanho padrão de qualquer ícone (especificidade zero: regras específicas vencem) */
+:where(svg[aria-hidden="true"]) { width: 20px; height: 20px; flex: none; }
+
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -486,3 +489,11 @@ canvas.confete { position: fixed; inset: 0; pointer-events: none; z-index: 95; w
 @media (max-width: 900px) {
   .continuar-fixo { bottom: calc(var(--barra-inferior) + var(--seguro-baixo) + 8px); }
 }
+
+/* ícone do modelo na lista de aulas do curso */
+.item-aula .ordem svg { width: 20px; height: 20px; flex: none; }
+
+/* começo da aula: resumo curto + explicação passo a passo */
+.resumo-minuto { border: 2px solid var(--amarelo); }
+.so-imprimir { display: none; }
+@media print { .so-imprimir { display: grid; gap: 12px; } }

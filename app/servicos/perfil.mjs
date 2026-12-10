@@ -33,7 +33,7 @@ export function perfilPadrao() {
       idiomaCorrecoes: 'pt',
       retencao: 0.9,
       geracaoAutomatica: true,
-      limiteGeracoesDia: 3,
+      limiteGeracoesDia: 6,
       fuso: FUSO_PADRAO,
       tema: 'claro',
     },

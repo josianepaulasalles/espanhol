@@ -68,11 +68,16 @@ async function prepararAula({ slug }, { sinal }) {
   const anteriores = catalogo.aulas.filter((a) => a.nivel === cat.nivel && a.ordem < cat.ordem).slice(-6)
     .map((a) => ({ id: a.id, titulo: a.titulo, foco: a.foco, tags: a.tags }));
   // vídeos reais: busca com yt-dlp antes de chamar o Claude
-  let candidatos = [];
-  const precisaVideo = ['aula-completa', 'video-nativos', 'cultura-sociedade', 'podcast'].includes(cat.modelo);
+  // Dois tipos de vídeo: um de explicação (professor) e um de vida real (nativos falando
+  // de verdade: notícia, entrevista, vlog, série), onde a estrutura aparece no uso.
+  let candidatosExplicacao = []; let candidatosVidaReal = [];
+  const precisaVideo = cat.modelo !== 'completar-frases';
   if (precisaVideo) {
-    const termo = `${cat.foco || cat.titulo} español explicación`.slice(0, 100);
-    try { candidatos = await videos.buscar(termo, 10); } catch (e) { console.error('[videos]', e.message); }
+    const temas = (cat.tags || []).filter((t) => !t.startsWith('trilha-')).slice(0, 2).join(' ').replace(/-/g, ' ');
+    try { candidatosExplicacao = await videos.buscar(`${cat.foco || cat.titulo} español explicación`.slice(0, 100), 8); } catch (e) { console.error('[videos]', e.message); }
+    for (const termo of [`${temas || cat.titulo} entrevista en español`, `${temas || cat.titulo} noticia reportaje español`]) {
+      try { candidatosVidaReal.push(...(await videos.buscar(termo.slice(0, 100), 8))); } catch (e) { console.error('[videos]', e.message); }
+    }
   }
   const prompt = `${CABECALHO}
 
@@ -80,13 +85,16 @@ Tarefa: preparar a aula "${cat.titulo}" (id ${slug}, nível ${cat.nivel}, modelo
 Formato: o objeto aula.json da seção 4 de app/esquemas.md, com "slug": "${slug}", "modelo": "${cat.modelo}", "nivel": "${cat.nivel}", "origem": "claude".
 Instruções do modelo ${cat.modelo}: ${INSTR_MODELO[cat.modelo]}
 Exercícios: ids únicos no formato "${slug}-e01", "${slug}-e02"…; todo exercício com assunto (tag kebab-case estável), competencia, nivel, explicacao e exemplo; liste TODAS as respostas aceitáveis razoáveis.
-Vídeos: escolha no máximo 2 SOMENTE da lista de candidatos verificados abaixo (copie id, título, canal e duração exatamente; inicio 0 e fim = duração, salvo trecho que você não pode confirmar — então use o vídeo inteiro). Escolha os que tratam do tema em espanhol, de canais de ensino ou nativos. Se nenhum servir, "videos": [] e preencha "semVideo". Data de verificação: ${agoraISO().slice(0, 10)}.
+Ritmo: a aula abre com um resumo de 1 minuto (a "regra" em uma frase curta + exemplos). Em "entender", seções curtas (até 70 palavras), frases diretas, nada de parágrafo longo.
+Inclua "verEmCena" em qualquer modelo (exceto completar-frases) quando houver candidato que sirva.
+Vídeos: escolha até 2 SOMENTE das listas de candidatos verificados abaixo — de preferência 1 de explicação (marque "tipo": "explicacao") e 1 de vida real com nativos (notícia, entrevista, reportagem, vlog; marque "tipo": "vida-real"), em que a estrutura da aula apareça no uso natural. Para o de vida real, escreva perguntas de compreensão sobre o conteúdo (não sobre gramática) e um "objetivo" dizendo o que reparar na fala. (copie id, título, canal e duração exatamente; inicio 0 e fim = duração, salvo trecho que você não pode confirmar — então use o vídeo inteiro). Escolha os que tratam do tema em espanhol, de canais de ensino ou nativos. Se nenhum servir, "videos": [] e preencha "semVideo". Data de verificação: ${agoraISO().slice(0, 10)}.
 Personalize temas e exemplos pelos interesses e objetivos da estudante e reforce, quando couber, os assuntos frágeis.
 
 ${dados('aula-no-catalogo', cat)}
 ${dados('aulas-anteriores', anteriores)}
 ${dados('estudante', await contextoEstudante())}
-${dados('candidatos-de-video-verificados', candidatos)}`;
+${dados('candidatos-de-video-explicacao', candidatosExplicacao)}
+${dados('candidatos-de-video-vida-real', candidatosVidaReal)}`;
   const r = await claude.executar(prompt, { sinal });
   const aula = r.json;
   aula.slug = slug;
@@ -101,6 +109,7 @@ ${dados('candidatos-de-video-verificados', candidatos)}`;
         ...v, titulo: m.titulo, canal: m.canal, duracao: m.duracao, inicio, fim,
         urlOriginal: `https://www.youtube.com/watch?v=${v.id}`, verificadoEm: agoraISO().slice(0, 10),
         legendas: v.legendas || 'não conferidas',
+        tipo: v.tipo === 'vida-real' ? 'vida-real' : 'explicacao',
       };
     });
     if (!aula.verEmCena.videos.length && !aula.verEmCena.semVideo) aula.verEmCena.semVideo = 'Ainda não há vídeo verificado para esta aula.';

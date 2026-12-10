@@ -236,7 +236,9 @@ async function manterAulasProntas() {
     .filter((t) => t.origem === 'auto' && t.iniciadaEm && diaDeEstudo(new Date(t.iniciadaEm), p.preferencias.fuso) === hoje).length;
   let restantes = p.preferencias.limiteGeracoesDia - autoHoje - d.tarefas.filter((t) => t.origem === 'auto' && !t.iniciadaEm).length;
   if (restantes <= 0) return;
-  for (const a of await curso.proximasAulas(3)) {
+  // janela de 6 aulas a partir de onde ela está (as em andamento contam, mas já estão prontas;
+  // antes a janela de 3 ficava presa nas 3 primeiras e nada novo era preparado)
+  for (const a of await curso.proximasAulas(6)) {
     if (restantes <= 0) break;
     if (curso.aulaPronta(a.id)) continue;
     // não insiste numa aula cuja geração automática já falhou hoje

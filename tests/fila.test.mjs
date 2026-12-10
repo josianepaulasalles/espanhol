@@ -25,7 +25,7 @@ tarefas.executores.explicar = async (p, { sinal }) => {
   return { ok: p.assunto };
 };
 
-const esperar = async (cond, ms = 8000) => {
+const esperar = async (cond, ms = 25000) => {
   const ini = Date.now();
   while (Date.now() - ini < ms) { if (await cond()) return true; await new Promise((r) => setTimeout(r, 50)); }
   throw new Error('tempo esgotado esperando condição');

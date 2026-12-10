@@ -204,7 +204,7 @@ r('GET', '/api/aulas/:slug/videos/buscar', async ({ p, url }) => {
 
 r('POST', '/api/aulas/:slug/videos', async ({ p, req }) => {
   const s = slug(p.slug);
-  const { id, remover } = await lerJson(req);
+  const { id, remover, tipo, objetivo, perguntas } = await lerJson(req);
   const aula = await curso.obterAula(s);
   if (!aula) throw naoEncontrado('Aula ainda não preparada');
   aula.verEmCena = aula.verEmCena || { videos: [] };
@@ -217,7 +217,9 @@ r('POST', '/api/aulas/:slug/videos', async ({ p, req }) => {
     const m = await videos.verificar(id).catch((e) => { throw Object.assign(new Error('Vídeo não confirmado: ' + e.message.slice(0, 120)), { status: 422 }); });
     if (!m.incorporavel) throw Object.assign(new Error('Este vídeo não permite incorporação. Escolha outro.'), { status: 422 });
     aula.verEmCena.videos = [
-      { id, titulo: m.titulo, canal: m.canal, urlOriginal: `https://www.youtube.com/watch?v=${id}`, duracao: m.duracao, inicio: 0, fim: m.duracao, objetivo: 'Vídeo escolhido por você.', verificadoEm: new Date().toISOString().slice(0, 10), legendas: 'não conferidas', perguntas: [] },
+      { id, titulo: m.titulo, canal: m.canal, urlOriginal: `https://www.youtube.com/watch?v=${id}`, duracao: m.duracao, inicio: 0, fim: m.duracao, objetivo: String(objetivo || 'Vídeo escolhido por você.').slice(0, 600), verificadoEm: new Date().toISOString().slice(0, 10), legendas: 'não conferidas',
+        tipo: tipo === 'vida-real' ? 'vida-real' : 'explicacao',
+        perguntas: (Array.isArray(perguntas) ? perguntas : []).filter((q) => q && q.pergunta && q.resposta).slice(0, 6).map((q) => ({ pergunta: String(q.pergunta).slice(0, 600), resposta: String(q.resposta).slice(0, 2000) })) },
       ...aula.verEmCena.videos.filter((v) => v.id !== id),
     ].slice(0, 3);
   }

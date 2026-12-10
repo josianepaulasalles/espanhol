@@ -48,7 +48,7 @@ export async function render(pag, rota) {
         } }))));
     if (t.pausaCotaAte) avisoFila.append(h('p.alerta.alerta-aviso', icone('relogio'), `A cota do seu plano do Claude acabou. A fila tenta de novo às ${horaBr(t.pausaCotaAte)}; nada se perde. Revisões e aulas prontas continuam funcionando.`));
     if (!t.claudeDisponivel) avisoFila.append(h('p.alerta.alerta-aviso', icone('info'), 'O Claude Code não foi encontrado neste PC. Revisões, aulas prontas e exercícios objetivos continuam funcionando; a preparação de novas aulas espera.'));
-    avisoFila.append(h('p.sutil', `Mantenho as próximas 3 aulas prontas. Gerações automáticas hoje: ${t.geracoesAutoHoje} de ${t.limiteAutoDia} (ajuste no Perfil). Cada geração usa o seu plano do Claude e envia o pedido ao serviço de IA.`));
+    avisoFila.append(h('p.sutil', `Mantenho prontas as 6 aulas seguintes a partir de onde você está. Gerações automáticas hoje: ${t.geracoesAutoHoje} de ${t.limiteAutoDia} (ajuste no Perfil). Cada geração usa o seu plano do Claude e envia o pedido ao serviço de IA.`));
     const linhas = [];
     if (t.atual) linhas.push(h('li', h('span', h('span.estado.estado-preparando', 'Preparando'), ' ', t.atual.titulo, h('span.sutil', ` · desde ${horaBr(t.atual.iniciadaEm)}`)),
       h('button.btn.btn-fantasma', { type: 'button', onclick: () => api.post(`/api/tarefa/${t.atual.id}/cancelar`).then(() => toast('Cancelada.')).catch(toastErro) }, 'Cancelar')));

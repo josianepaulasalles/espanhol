@@ -58,7 +58,6 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
 
 `app/servicos/` regras · `app/rotas/api.mjs` API · `app/public/js/paginas/` telas ·
 `app/esquemas.md` contrato com o Claude · `tests/` testes · `scripts/extrair.py` DOCX/PPTX.
-Repositório: github.com/jjsalles-droid/espanhol (privado, ramo `master`; `dados/` fica fora).
 
 ## Pendências
 

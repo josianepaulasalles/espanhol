@@ -58,6 +58,7 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
 
 `app/servicos/` regras · `app/rotas/api.mjs` API · `app/public/js/paginas/` telas ·
 `app/esquemas.md` contrato com o Claude · `tests/` testes · `scripts/extrair.py` DOCX/PPTX.
+Repositório: github.com/josianepaulasalles/espanhol (conta pessoal, **público**, ramo `master`; `dados/`, `backups/` e `logs/` ficam fora). Push usa `gh auth git-credential` configurado só neste repo, porque o Git do Windows guarda a credencial da conta de trabalho.
 
 ## Pendências
 

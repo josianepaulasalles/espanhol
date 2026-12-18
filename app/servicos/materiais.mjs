@@ -3,8 +3,8 @@ import fs from 'node:fs/promises';
 import fss from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { MATERIAIS, RAIZ, PYTHON, LIMITES } from '../config.mjs';
-import { gravarAbs, lerAbs, atualizarAbs, dentro } from '../util/armazenamento.mjs';
+import { MATERIAIS, RAIZ, PYTHON, LIMITES, NUVEM } from '../config.mjs';
+import { gravarAbs, lerAbs, atualizarAbs, dentro, listarChaves, apagarPasta } from '../util/armazenamento.mjs';
 import { novoId, RE_ID, slugify } from '../util/seguranca.mjs';
 import { agoraISO } from '../util/tempo.mjs';
 import * as curso from './curso.mjs';
@@ -54,7 +54,12 @@ function pasta(id) {
   return p;
 }
 
+// Os arquivos originais (PDF, áudio…) e o texto extraído ficam no disco do PC, onde o
+// Claude e o Python leem; no Vercel só existem os dados (meta, resumos, exercícios).
+const SO_NO_PC = () => Object.assign(new Error('Enviar e abrir arquivos de material só dá para fazer no PC.'), { status: 409 });
+
 export async function criar({ titulo, data = null }) {
+  if (NUVEM) throw SO_NO_PC();
   const id = novoId('mat');
   const meta = {
     id, tipo: 'material', titulo: String(titulo || 'Material do professor').slice(0, 160),
@@ -84,12 +89,11 @@ async function salvarMeta(id, fn) {
 }
 
 export async function listar() {
-  let itens = [];
-  try { itens = await fs.readdir(MATERIAIS, { withFileTypes: true }); } catch { return []; }
   const out = [];
-  for (const it of itens) {
-    if (!it.isDirectory() || it.name.startsWith('aula-') || !RE_ID.test(it.name)) continue;
-    const m = await lerAbs(path.join(MATERIAIS, it.name, 'meta.json'), null);
+  for (const c of await listarChaves('materiais')) {
+    const id = /^materiais\/([^/]+)\/meta\.json$/.exec(c)?.[1];
+    if (!id || id.startsWith('aula-') || !RE_ID.test(id)) continue;
+    const m = await lerAbs(path.join(MATERIAIS, id, 'meta.json'), null);
     if (m) out.push(m);
   }
   return out.sort((a, b) => String(b.data || b.criadoEm).localeCompare(String(a.data || a.criadoEm)));
@@ -97,6 +101,7 @@ export async function listar() {
 
 /** Recebe um arquivo (corpo bruto). Valida tipo, tamanho e assinatura. */
 export async function adicionarArquivo(id, nomeOriginal, buf) {
+  if (NUVEM) throw SO_NO_PC();
   const ext = path.extname(String(nomeOriginal)).toLowerCase();
   if (!TIPOS[ext]) throw Object.assign(new Error(`Tipo não aceito (${ext || 'sem extensão'}). Aceitos: PDF, DOCX, PPTX, imagens, MP3, M4A e texto.`), { status: 415 });
   if (buf.length === 0) throw Object.assign(new Error('Arquivo vazio'), { status: 400 });
@@ -141,6 +146,7 @@ function extrair(arquivo, saida) {
 }
 
 export async function caminhoArquivo(id, nome) {
+  if (NUVEM) throw SO_NO_PC();
   const dir = path.join(pasta(id), 'arquivos');
   const alvo = path.resolve(dir, nome);
   if (!dentro(dir, alvo) || !fss.existsSync(alvo)) throw Object.assign(new Error('arquivo não encontrado'), { status: 404 });
@@ -170,8 +176,8 @@ export async function removerArquivo(id, nome) {
 
 export async function excluir(id) {
   const p = pasta(id);
-  if (!fss.existsSync(p)) throw Object.assign(new Error('material não encontrado'), { status: 404 });
-  await fs.rm(p, { recursive: true, force: true });
+  if (!(await obter(id))) throw Object.assign(new Error('material não encontrado'), { status: 404 });
+  await apagarPasta(p);
 }
 
 /** Grava o resultado da análise do Claude e liga o material ao curso. */
@@ -200,10 +206,10 @@ export async function registrarAnalise(id, analise, extras) {
 
 export async function resumos(id) {
   const dir = path.join(pasta(id), 'resumos');
-  let itens = [];
-  try { itens = await fs.readdir(dir); } catch { return []; }
   const out = [];
-  for (const n of itens.filter((x) => x.endsWith('.json'))) out.push(await lerAbs(path.join(dir, n), null));
+  for (const c of await listarChaves(path.relative(path.dirname(MATERIAIS), dir))) {
+    if (c.endsWith('.json')) out.push(await lerAbs(path.join(dir, path.basename(c)), null));
+  }
   return out.filter(Boolean).sort((a, b) => String(b.criadoEm).localeCompare(String(a.criadoEm)));
 }
 

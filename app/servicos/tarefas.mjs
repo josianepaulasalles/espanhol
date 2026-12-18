@@ -63,7 +63,7 @@ const INSTR_MODELO = {
 async function prepararAula({ slug }, { sinal }) {
   const cat = await curso.aulaCatalogo(slug);
   if (!cat) throw new Error('aula fora do catálogo');
-  if (curso.aulaPronta(slug)) return { jaPronta: true };
+  if (await curso.aulaPronta(slug)) return { jaPronta: true };
   const catalogo = await curso.catalogo();
   const anteriores = catalogo.aulas.filter((a) => a.nivel === cat.nivel && a.ordem < cat.ordem).slice(-6)
     .map((a) => ({ id: a.id, titulo: a.titulo, foco: a.foco, tags: a.tags }));

@@ -32,6 +32,14 @@ Desenho: `docs/superpowers/specs/2026-12-03-plataforma-espanhol-design.md`.
   vez. Cada aula tem vídeo de explicação + vídeo de "vida real" com nativos (`tipo`).
   Fila mantém 6 aulas prontas à frente; limite padrão 6/dia. Pedidos da Josiane, 2026-12-10.
 
+- Versão online no Vercel (pedido da Flavia, 2026-12-17): projeto `espanhol-josi` na conta
+  da Flavia, dados no Neon `espanhol-banco` (gru1, grátis), senha na entrada. Com `bancoUrl`
+  no `config.local.json`, o PC usa o mesmo banco; arquivos originais dos materiais e o
+  `texto.md` continuam só no disco do PC. No Vercel não há Claude: o pedido fica na fila e
+  o PC faz quando estiver ligado (a fila parada confere o banco a cada 5 min, para o Neon
+  poder dormir). Senha e segredo só nas variáveis do Vercel (`ESPANHOL_SENHA`,
+  `ESPANHOL_SEGREDO`), nunca no repositório, que é público.
+
 ## Armadilhas
 
 - `ts-fsrs` 6 depende de `@open-spaced-repetition/srs-kit`; o bundle UMD não expõe a API

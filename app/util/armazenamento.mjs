@@ -1,9 +1,21 @@
 // Persistência atômica em JSON: escreve .tmp, valida, renomeia.
 // Escritas no mesmo arquivo são serializadas por uma fila em memória.
+// Com banco configurado (BANCO_URL), a mesma interface grava no Neon (util/banco.mjs),
+// com a chave igual ao caminho relativo dentro de dados/.
 import fs from 'node:fs/promises';
 import fss from 'node:fs';
 import path from 'node:path';
-import { DADOS, BACKUPS } from '../config.mjs';
+import { DADOS, BACKUPS, BANCO_URL } from '../config.mjs';
+import * as banco from './banco.mjs';
+
+const BANCO = !!BANCO_URL;
+if (BANCO) banco.conectar(BANCO_URL);
+export const usaBanco = () => BANCO;
+
+/** Caminho absoluto dentro de dados/ → chave do banco ("materiais/x/meta.json"). */
+export function chaveDe(caminho) {
+  return path.relative(DADOS, caminho).split(path.sep).join('/');
+}
 
 const filas = new Map(); // caminho -> Promise da última operação
 const cache = new Map(); // caminho -> { mtimeMs, dados }
@@ -24,6 +36,10 @@ function clonar(v) {
 }
 
 async function lerArquivo(caminho, padrao) {
+  if (BANCO) {
+    const d = await banco.lerDoc(chaveDe(caminho));
+    return d ? d.dados : clonar(typeof padrao === 'function' ? padrao() : padrao);
+  }
   try {
     const st = await fs.stat(caminho);
     const c = cache.get(caminho);
@@ -56,6 +72,11 @@ async function lerArquivo(caminho, padrao) {
 }
 
 async function escreverAtomico(caminho, dados) {
+  if (BANCO) {
+    JSON.parse(JSON.stringify(dados));
+    await banco.gravarDoc(chaveDe(caminho), dados);
+    return;
+  }
   await fs.mkdir(path.dirname(caminho), { recursive: true });
   const texto = JSON.stringify(dados, null, 2) + '\n';
   JSON.parse(texto); // validação de sintaxe antes de trocar
@@ -122,6 +143,7 @@ export function gravar(nome, dados, validar) {
  */
 export function atualizar(nome, padrao, fn, validar) {
   const caminho = caminhoDados(nome);
+  if (BANCO) return enfileirar(caminho, () => atualizarNoBanco(caminho, padrao, fn, validar, false));
   return enfileirar(caminho, async () => {
     const atual = await lerArquivo(caminho, padrao);
     let resultado;
@@ -134,7 +156,25 @@ export function atualizar(nome, padrao, fn, validar) {
   });
 }
 
+// No banco, outra instância (o PC, o celular) pode gravar entre a leitura e a escrita:
+// grava só se a versão não mudou; se mudou, refaz a conta em cima do dado novo.
+async function atualizarNoBanco(caminho, padrao, fn, validar, exigir) {
+  const chave = chaveDe(caminho);
+  for (let tentativa = 0; ; tentativa++) {
+    const lido = await banco.lerDoc(chave);
+    if (!lido && exigir) { const e = new Error('não encontrado'); e.status = 404; throw e; }
+    const atual = lido ? lido.dados : clonar(typeof padrao === 'function' ? padrao() : padrao);
+    const ctx = { resultado: undefined };
+    const novo = (await fn(atual, ctx)) ?? atual;
+    if (validar) validar(novo);
+    JSON.parse(JSON.stringify(novo));
+    if (await banco.gravarSeIgual(chave, novo, lido ? lido.versao : null)) return { dados: clonar(novo), resultado: ctx.resultado };
+    if (tentativa >= 8) throw new Error('Não deu para salvar: os dados mudaram ao mesmo tempo em outro aparelho. Tente de novo.');
+  }
+}
+
 export async function existe(nome) {
+  if (BANCO) return !!(await banco.lerDoc(chaveDe(caminhoDados(nome))));
   try { await fs.access(caminhoDados(nome)); return true; } catch { return false; }
 }
 
@@ -156,6 +196,7 @@ export function lerAbs(caminho, padrao = null) {
 /** atualizar() para caminho absoluto dentro de dados/ (materiais), serializado. */
 export function atualizarAbs(caminho, padrao, fn, validar) {
   if (!dentro(DADOS, caminho)) throw new Error('Caminho fora de dados/');
+  if (BANCO) return enfileirar(caminho, () => atualizarNoBanco(caminho, padrao, fn, validar, true));
   return enfileirar(caminho, async () => {
     const atual = await lerArquivo(caminho, padrao);
     if (atual === null || atual === undefined) {
@@ -174,6 +215,7 @@ export function atualizarAbs(caminho, padrao, fn, validar) {
 // uma linha em vez de regravar um arquivo de megabytes.
 export function acrescentarLinha(nomeRel, objeto) {
   const caminho = caminhoDados(nomeRel);
+  if (BANCO) return enfileirar(caminho, () => banco.acrescentar(chaveDe(caminho), JSON.parse(JSON.stringify(objeto))));
   return enfileirar(caminho, async () => {
     await fs.mkdir(path.dirname(caminho), { recursive: true });
     const linha = JSON.stringify(objeto);
@@ -188,6 +230,7 @@ export async function lerLinhas(nomeRel) {
   const caminho = caminhoDados(nomeRel);
   const pend = filas.get(caminho);
   if (pend) await pend.catch(() => {});
+  if (BANCO) return banco.lerLinhas(chaveDe(caminho));
   let texto;
   try { texto = await fs.readFile(caminho, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
   const out = [];
@@ -199,11 +242,83 @@ export async function lerLinhas(nomeRel) {
 }
 
 export async function listarDados(subpasta) {
+  if (BANCO) {
+    const pre = chaveDe(caminhoDados(subpasta)) + '/';
+    return [...new Set((await banco.listarChaves(pre)).map((c) => c.slice(pre.length).split('/')[0]))];
+  }
   try { return await fs.readdir(caminhoDados(subpasta)); } catch { return []; }
+}
+
+/** Chaves (caminhos relativos a dados/) de todos os arquivos dentro de uma pasta. */
+export async function listarChaves(pastaRel) {
+  const pre = chaveDe(caminhoDados(pastaRel));
+  if (BANCO) return banco.listarChaves(pre + '/');
+  const out = [];
+  async function varrer(d) {
+    let itens;
+    try { itens = await fs.readdir(d, { withFileTypes: true }); } catch { return; }
+    for (const it of itens) {
+      const p = path.join(d, it.name);
+      if (it.isDirectory()) await varrer(p);
+      else if (!/\.(tmp|bak)$/.test(it.name)) out.push(chaveDe(p));
+    }
+  }
+  await varrer(caminhoDados(pastaRel));
+  return out.sort();
+}
+
+/** Apaga um arquivo de dados/ (nome relativo ou caminho absoluto dentro de dados/). */
+export async function apagar(nomeOuCaminho) {
+  const caminho = path.isAbsolute(nomeOuCaminho) ? nomeOuCaminho : caminhoDados(nomeOuCaminho);
+  if (!dentro(DADOS, caminho)) throw new Error('Caminho fora de dados/');
+  if (BANCO) return banco.apagarDoc(chaveDe(caminho));
+  await fs.rm(caminho, { force: true });
+  cache.delete(caminho);
+}
+
+/** Apaga uma pasta inteira de dados/ (no banco, todas as chaves com esse prefixo). */
+export async function apagarPasta(nomeOuCaminho) {
+  const caminho = path.isAbsolute(nomeOuCaminho) ? nomeOuCaminho : caminhoDados(nomeOuCaminho);
+  if (!dentro(DADOS, caminho) || path.resolve(caminho) === path.resolve(DADOS)) throw new Error('Caminho fora de dados/');
+  if (BANCO) await banco.apagarPrefixo(chaveDe(caminho) + '/');
+  await fs.rm(caminho, { recursive: true, force: true });
+  for (const k of cache.keys()) if (dentro(caminho, k)) cache.delete(k);
+}
+
+/** Arquivo binário pequeno (a foto do perfil). */
+export async function gravarBinario(nome, mime, buf) {
+  const caminho = caminhoDados(nome);
+  if (BANCO) return banco.gravarBinario(chaveDe(caminho), mime, buf);
+  await fs.mkdir(path.dirname(caminho), { recursive: true });
+  await fs.writeFile(caminho, buf);
+}
+
+export async function lerBinario(nome) {
+  const caminho = caminhoDados(nome);
+  if (BANCO) return banco.lerBinario(chaveDe(caminho));
+  try { return { buf: await fs.readFile(caminho) }; } catch { return null; }
+}
+
+// No banco, o backup é um documento só em _backup/ (os 10 mais novos ficam).
+async function backupNoBanco(rotulo) {
+  const carimbo = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
+  const nome = `${carimbo}_${rotulo.replace(/[^a-z0-9-]/gi, '')}`;
+  const pacote = { docs: {}, linhas: {} };
+  for (const c of await banco.listarChaves('')) {
+    if (c.startsWith('_backup/')) continue;
+    const d = await banco.lerDoc(c);
+    if (d) pacote.docs[c] = d.dados;
+    else pacote.linhas[c] = await banco.lerLinhas(c);
+  }
+  await banco.gravarDoc(`_backup/${nome}.json`, pacote);
+  const antigos = (await banco.listarChaves('_backup/')).filter((c) => /\/\d{4}-.*\.json$/.test(c)).sort();
+  for (const c of antigos.slice(0, Math.max(0, antigos.length - 10))) await banco.apagarDoc(c);
+  return nome;
 }
 
 /** Backup completo de dados/ em backups/AAAA-MM-DD_HHMMSS/ (cópia recursiva). */
 export async function backup(rotulo = 'auto') {
+  if (BANCO) return backupNoBanco(rotulo);
   const carimbo = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19);
   const destino = path.join(BACKUPS, `${carimbo}_${rotulo.replace(/[^a-z0-9-]/gi, '')}`);
   await fs.mkdir(destino, { recursive: true });
@@ -234,6 +349,14 @@ async function podarBackups(manter) {
 
 /** Backup automático uma vez por dia (chamado ao iniciar e de hora em hora). */
 export async function backupDiarioSeNecessario() {
+  if (BANCO) {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const marca = await banco.lerDoc('_backup/ultimo');
+    if (marca?.dados?.dia === hoje || !(await banco.lerDoc('perfil.json'))) return null;
+    const nome = await backupNoBanco('auto');
+    await banco.gravarDoc('_backup/ultimo', { dia: hoje });
+    return nome;
+  }
   const marca = path.join(DADOS, '.ultimo-backup');
   const hoje = new Date().toISOString().slice(0, 10);
   let ultimo = '';
@@ -246,6 +369,7 @@ export async function backupDiarioSeNecessario() {
 
 /** Remove .tmp órfãos deixados por uma queda no meio da escrita. */
 export async function limparTemporarios(dir = DADOS) {
+  if (BANCO) return 0;
   let n = 0;
   async function varrer(d) {
     let itens;

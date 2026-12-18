@@ -1,0 +1,9 @@
+dados/
+backups/
+logs/
+docs/
+tests/
+scripts/curso-gerador/
+config.local.json
+*.vbs
+*.ps1

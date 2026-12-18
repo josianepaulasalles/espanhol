@@ -34,6 +34,12 @@ function lerLocal() {
 }
 export const LOCAL = lerLocal();
 
+// Banco Neon: com ele, os dados ficam na nuvem e o PC e o Vercel usam os mesmos.
+// No PC, a URL vai em config.local.json ("bancoUrl"); no Vercel, em DATABASE_URL.
+export const BANCO_URL = process.env.DATABASE_URL || LOCAL.bancoUrl || '';
+// Rodando no Vercel: sem disco, sem Claude, sem Python; entra com senha.
+export const NUVEM = !!process.env.VERCEL;
+
 export function hostsPermitidos() {
   const base = [`127.0.0.1:${PORTA}`, `localhost:${PORTA}`];
   const extras = Array.isArray(LOCAL.hostsPermitidos) ? LOCAL.hostsPermitidos : [];

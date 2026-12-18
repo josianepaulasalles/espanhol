@@ -1,6 +1,6 @@
 // Validação de IDs, Host/Origin e sanitização de HTML.
 import crypto from 'node:crypto';
-import { hostsPermitidos } from '../config.mjs';
+import { hostsPermitidos, NUVEM } from '../config.mjs';
 
 export const RE_ID = /^[a-z0-9][a-z0-9-]{2,79}$/;
 export const RE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -30,8 +30,9 @@ export function slugify(texto, max = 60) {
 
 /** Host precisa estar na allowlist explícita; Origin (quando houver) também. */
 export function verificarHostOrigem(req) {
-  const permitidos = hostsPermitidos();
   const host = String(req.headers.host || '').toLowerCase();
+  // No Vercel, o domínio é o que a própria Vercel roteou; a Origin tem de ser ele mesmo.
+  const permitidos = NUVEM ? new Set([host]) : hostsPermitidos();
   if (!permitidos.has(host)) return 'Host não permitido';
   const metodo = req.method || 'GET';
   const origem = req.headers.origin;

@@ -5,3 +5,5 @@ logs/
 config.local.json
 .servidor.pid
 *.tmp
+.vercel
+.env*

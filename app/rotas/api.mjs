@@ -1,11 +1,10 @@
 // Rotas da API JSON.
 import fs from 'node:fs';
-import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { DADOS, LIMITES } from '../config.mjs';
+import { LIMITES } from '../config.mjs';
 import { lerJson, lerCorpo, json } from '../util/http.mjs';
 import { validarId, RE_SLUG } from '../util/seguranca.mjs';
-import { ler as lerDados, gravar, backup } from '../util/armazenamento.mjs';
+import { ler as lerDados, gravar, backup, apagar, apagarPasta, gravarBinario, lerBinario } from '../util/armazenamento.mjs';
 import * as perfil from '../servicos/perfil.mjs';
 import * as diario from '../servicos/diario.mjs';
 import * as cartoes from '../servicos/cartoes.mjs';
@@ -63,25 +62,24 @@ r('POST', '/api/perfil/foto', async ({ req }) => {
   const buf = await lerCorpo(req, LIMITES.foto);
   const ext = conferirAssinatura('.png', buf) ? '.png' : conferirAssinatura('.jpg', buf) ? '.jpg' : conferirAssinatura('.webp', buf) ? '.webp' : null;
   if (!ext) throw Object.assign(new Error('Use uma imagem PNG, JPG ou WebP de até 3 MB.'), { status: 415 });
-  for (const e of ['.png', '.jpg', '.webp']) await fsp.rm(path.join(DADOS, 'foto' + e), { force: true });
-  await fsp.mkdir(DADOS, { recursive: true });
-  await fsp.writeFile(path.join(DADOS, 'foto' + ext), buf);
+  for (const e of ['.png', '.jpg', '.webp']) await apagar('foto' + e);
+  await gravarBinario('foto' + ext, { '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' }[ext], buf);
   await perfil.marcarFoto(true);
   return { ok: true };
 });
 
 r('DELETE', '/api/perfil/foto', async () => {
-  for (const e of ['.png', '.jpg', '.webp']) await fsp.rm(path.join(DADOS, 'foto' + e), { force: true });
+  for (const e of ['.png', '.jpg', '.webp']) await apagar('foto' + e);
   await perfil.marcarFoto(false);
   return { ok: true };
 });
 
 r('GET', '/api/perfil/foto', async ({ res }) => {
   for (const [e, mime] of [['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.webp', 'image/webp']]) {
-    const p = path.join(DADOS, 'foto' + e);
-    if (fs.existsSync(p)) {
-      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-cache' });
-      fs.createReadStream(p).pipe(res);
+    const foto = await lerBinario('foto' + e);
+    if (foto) {
+      res.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-cache', 'Content-Length': foto.buf.length });
+      res.end(foto.buf);
       return undefined;
     }
   }
@@ -156,7 +154,7 @@ r('GET', '/api/aulas/:slug', async ({ p }) => {
 r('POST', '/api/aulas/:slug/preparar', async ({ p }) => {
   const s = slug(p.slug);
   if (!(await curso.aulaCatalogo(s))) throw naoEncontrado();
-  if (curso.aulaPronta(s)) return { jaPronta: true };
+  if (await curso.aulaPronta(s)) return { jaPronta: true };
   return fila.enfileirar('preparar-aula', { slug: s }, { origem: 'manual', chave: `aula:${s}` });
 });
 
@@ -434,7 +432,7 @@ r('GET', '/api/exportar', async ({ res }) => {
   pacote.aulas = {};
   const cat = await curso.catalogo();
   for (const a of cat.aulas) {
-    const aula = curso.aulaPronta(a.id) ? await curso.obterAula(a.id) : null;
+    const aula = (await curso.aulaPronta(a.id)) ? await curso.obterAula(a.id) : null;
     if (aula) pacote.aulas[a.id] = aula;
   }
   const corpo = JSON.stringify(pacote, null, 1);
@@ -468,7 +466,7 @@ r('POST', '/api/restaurar', async ({ req }) => {
   let revisoes = 0; let aulas = 0;
   if (Array.isArray(pacote.revisoes)) {
     // o histórico atual já está no backup acima; substitui pelos do pacote
-    await fsp.rm(path.join(DADOS, 'revisoes'), { recursive: true, force: true });
+    await apagarPasta('revisoes');
     await gravar('revisoes.json', { versao: 1, revisoes: pacote.revisoes.filter((r) => r && typeof r.id === 'string' && typeof r.em === 'string') });
     revisoes = await cartoes.migrarRevisoes();
   }

@@ -1,6 +1,7 @@
 // Fila persistente de geração: uma tarefa por vez, manuais antes das automáticas,
 // recuperação após reinício, cancelamento seguro, tentativas limitadas.
-import { ler, atualizar, gravar } from '../util/armazenamento.mjs';
+import { ler, atualizar, gravar, usaBanco } from '../util/armazenamento.mjs';
+import { NUVEM } from '../config.mjs';
 import { novoId } from '../util/seguranca.mjs';
 import { agoraISO, diaDeEstudo } from '../util/tempo.mjs';
 import * as claude from './claude.mjs';
@@ -22,6 +23,10 @@ const ESPERA_COTA = 30 * 60_000; // cota do plano esgotada: tenta de novo a cada
 
 let rodando = null; // { id, controle: AbortController }
 let timer = null;
+let timerEm = 0;
+// Com banco, olhar a fila a cada 2 s deixaria o Neon acordado o dia todo (e gastaria a cota
+// grátis). Parada, a fila confere a cada 5 min; pedido feito no PC chama o tick na hora.
+const ESPERA_OCIOSA = usaBanco() ? 5 * 60_000 : 2000;
 let ultimaManutencao = 0;
 
 export async function enfileirar(tipo, params = {}, { origem = 'manual', chave = null } = {}) {
@@ -110,7 +115,7 @@ export async function recuperar() {
     for (const t of d.tarefas) {
       if (t.estado === 'executando') {
         // a geração anterior pode ter terminado antes da queda: confere o resultado
-        if (t.tipo === 'preparar-aula' && t.params?.slug && curso.aulaPronta(t.params.slug)) {
+        if (t.tipo === 'preparar-aula' && t.params?.slug && (await curso.aulaPronta(t.params.slug))) {
           t.estado = 'concluida'; t.terminadaEm = agoraISO(); t.resultado = { recuperada: true };
         } else {
           t.estado = t.tentativas >= t.maxTentativas ? 'falhou' : 'aguardando-tentativa';
@@ -150,12 +155,17 @@ async function tick() {
   } catch (e) {
     console.error('[fila]', e.message);
   } finally {
-    agendarTick(rodando ? 3000 : 2000);
+    agendarTick(rodando ? 3000 : ESPERA_OCIOSA);
   }
 }
 
+// No Vercel não há Claude nem processo que fique de pé: o pedido fica na fila (no banco)
+// e o PC faz quando estiver ligado.
 export function agendarTick(ms = 2000) {
-  if (timer) return;
+  if (NUVEM) return;
+  if (timer && timerEm <= Date.now() + ms) return;
+  if (timer) clearTimeout(timer);
+  timerEm = Date.now() + ms;
   timer = setTimeout(tick, ms);
 }
 
@@ -240,7 +250,7 @@ async function manterAulasProntas() {
   // antes a janela de 3 ficava presa nas 3 primeiras e nada novo era preparado)
   for (const a of await curso.proximasAulas(6)) {
     if (restantes <= 0) break;
-    if (curso.aulaPronta(a.id)) continue;
+    if (await curso.aulaPronta(a.id)) continue;
     // não insiste numa aula cuja geração automática já falhou hoje
     const falhouHoje = hist.tarefas.some((t) => t.chave === `aula:${a.id}` && t.estado === 'falhou' && t.terminadaEm && diaDeEstudo(new Date(t.terminadaEm), p.preferencias.fuso) === hoje);
     if (falhouHoje) continue;
@@ -274,7 +284,7 @@ export async function estado() {
     automaticoAtivo: p.preferencias.geracaoAutomatica,
     geracoesAutoHoje: autoHoje,
     limiteAutoDia: p.preferencias.limiteGeracoesDia,
-    claudeDisponivel: claude.disponivel(),
+    claudeDisponivel: claude.disponivel(), nuvem: NUVEM,
   };
 }
 

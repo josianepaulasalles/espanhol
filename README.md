@@ -29,6 +29,21 @@ Para abrir: dê dois cliques em **Iniciar-Espanhol.vbs**. Ele sobe o servidor se
 Atalho na área de trabalho: clique com o botão direito em `Iniciar-Espanhol.vbs` →
 Enviar para → Área de trabalho (criar atalho).
 
+## Versão online (Vercel)
+
+A mesma plataforma roda no Vercel (`api/index.mjs` + `vercel.json`), com os dados num banco
+Neon e senha na entrada. Revisões, aulas prontas, exercícios, post-its, plano e evolução
+funcionam lá; enviar material e tudo o que usa o Claude fica no PC (o pedido entra na fila e
+o PC faz quando estiver ligado).
+
+Para o PC usar o mesmo banco que a versão online:
+
+1. Copie a URL do banco (variável `DATABASE_URL` do projeto no Vercel) para o
+   `config.local.json`: `{ "bancoUrl": "postgresql://..." }`. Esse arquivo não vai para o git.
+2. Com o servidor parado, envie os dados que já estão no PC: `node scripts/enviar-para-banco.mjs`.
+3. Abra a plataforma de novo. A pasta `dados/` fica como cópia antiga; os arquivos originais
+   dos materiais continuam nela.
+
 ## Pastas
 
 ```

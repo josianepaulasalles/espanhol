@@ -1,9 +1,8 @@
 // Catálogo do curso, aulas preparadas e progresso.
 import fs from 'node:fs/promises';
-import fss from 'node:fs';
 import path from 'node:path';
 import { CURSO_ARQ, MATERIAIS, AULAS_INICIAIS } from '../config.mjs';
-import { ler, atualizar, gravarAbs, lerAbs } from '../util/armazenamento.mjs';
+import { ler, atualizar, gravarAbs, lerAbs, existe, listarChaves } from '../util/armazenamento.mjs';
 import { RE_SLUG } from '../util/seguranca.mjs';
 import { agoraISO, diaDeEstudo } from '../util/tempo.mjs';
 import { validarAula, validarCurso } from './validadores.mjs';
@@ -36,8 +35,19 @@ export function pastaAula(slug) {
   return path.join(MATERIAIS, `aula-${slug}`);
 }
 
-export function aulaPronta(slug) {
-  return fss.existsSync(path.join(pastaAula(slug), 'aula.json'));
+export async function aulaPronta(slug) {
+  pastaAula(slug); // valida o slug
+  return existe(`materiais/aula-${slug}/aula.json`);
+}
+
+/** Slugs de todas as aulas já preparadas (uma leitura só, para listas). */
+export async function aulasProntas() {
+  const set = new Set();
+  for (const c of await listarChaves('materiais')) {
+    const m = /^materiais\/aula-([a-z0-9-]+)\/aula\.json$/.exec(c);
+    if (m) set.add(m[1]);
+  }
+  return set;
 }
 
 export async function obterAula(slug) {
@@ -77,7 +87,7 @@ export async function semearAulasIniciais() {
   try { pastas = await fs.readdir(AULAS_INICIAIS, { withFileTypes: true }); } catch { return 0; }
   let n = 0;
   for (const p of pastas) {
-    if (!p.isDirectory() || !RE_SLUG.test(p.name) || aulaPronta(p.name)) continue;
+    if (!p.isDirectory() || !RE_SLUG.test(p.name) || (await aulaPronta(p.name))) continue;
     try {
       const aula = JSON.parse(await fs.readFile(path.join(AULAS_INICIAIS, p.name, 'aula.json'), 'utf8'));
       await gravarAula(p.name, aula, 'construcao');
@@ -118,11 +128,11 @@ export async function marcar(slug, mudanca) {
 }
 
 /** Estado exibido: A preparar, Na fila, Preparando, Pronta, Em andamento, Feita, Pulada. */
-export function estadoExibido(slug, prog, filaInfo) {
+export function estadoExibido(slug, prog, filaInfo, prontas) {
   const p = prog.aulas[slug];
   if (p?.estado === 'feita') return 'feita';
   if (p?.estado === 'pulada') return 'pulada';
-  const pronta = aulaPronta(slug);
+  const pronta = prontas.has(slug);
   if (p?.estado === 'em-andamento' && pronta) return 'em-andamento';
   if (pronta) return 'pronta';
   const t = filaInfo?.get(slug);
@@ -134,9 +144,10 @@ export function estadoExibido(slug, prog, filaInfo) {
 export async function visaoGeral(filaInfo = new Map()) {
   const cat = await catalogo();
   const prog = await progresso();
+  const prontas = await aulasProntas();
   const aulas = cat.aulas.map((a) => ({
     ...a,
-    estado: estadoExibido(a.id, prog, filaInfo),
+    estado: estadoExibido(a.id, prog, filaInfo, prontas),
     pontuacao: prog.aulas[a.id]?.melhorPontuacao ?? null,
     concluidaEm: prog.aulas[a.id]?.concluidaEm ?? null,
   }));

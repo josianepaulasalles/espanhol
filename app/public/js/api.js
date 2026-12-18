@@ -23,6 +23,8 @@ async function pedir(metodo, url, corpo, opcoes = {}) {
   }
   const tipo = res.headers.get('content-type') || '';
   const dados = tipo.includes('application/json') ? await res.json().catch(() => null) : null;
+  // sessão expirou na versão online: recarrega para aparecer a tela de senha
+  if (res.status === 401 && dados?.entrar) { location.reload(); throw new ErroApi('Entre de novo.', 401); }
   if (!res.ok) throw new ErroApi(dados?.erro || `Erro ${res.status}`, res.status, dados?.problemas);
   return dados;
 }
